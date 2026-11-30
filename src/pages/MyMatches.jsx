@@ -20,12 +20,16 @@ export default function MyMatches() {
     if (!token) return;
     try {
       setLoading(true);
-      const res = await fetch('/api/my-matches', {
-        headers: { Authorization: `Bearer ${token}` }
+      const res = await fetch(`/api/my-matches?_t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache, no-store',
+          Authorization: `Bearer ${token}`
+        }
       });
       if (res.ok) {
         const data = await res.json();
-        setMatches(data);
+        setMatches(Array.isArray(data) ? data : []);
       }
     } catch (e) {
       console.error(e);
@@ -42,7 +46,12 @@ export default function MyMatches() {
     fetchMatches();
   }, [token]);
 
-  const filteredMatches = matches.filter(m => m.status === currentTab);
+  const filteredMatches = matches.filter(m => {
+    if (currentTab === 'COMPLETED') {
+      return m.status === 'COMPLETED' || m.isSettled;
+    }
+    return m.status === currentTab && !m.isSettled;
+  });
 
   const handleTabChange = (tabName) => {
     searchParams.set('tab', tabName.toLowerCase());

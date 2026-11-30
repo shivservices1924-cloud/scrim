@@ -183,12 +183,17 @@ const toUserCamel = (u) => {
 };
 
 const toTournamentSnake = (t) => {
-  // Store noticeMsg safely inside rules text so it survives in Supabase without non-existent schema column
+  // Store noticeMsg and settlement flag safely inside rules text so it survives in Supabase without non-existent schema column
   let combinedRules = t.rules || '';
   if (t.noticeMsg) {
     combinedRules = `${combinedRules.replace(/\[NOTICE:.*?\]/g, '')}\n[NOTICE:${t.noticeMsg}]`.trim();
   } else {
     combinedRules = combinedRules.replace(/\[NOTICE:.*?\]/g, '').trim();
+  }
+  if (t.isSettled) {
+    if (!combinedRules.includes('[SETTLED:true]')) {
+      combinedRules = `${combinedRules}\n[SETTLED:true]`.trim();
+    }
   }
 
   return {
@@ -224,6 +229,8 @@ const toTournamentCamel = (t) => {
     noticeMsg = match[1];
     rules = rules.replace(/\[NOTICE:.*?\]/g, '').trim();
   }
+  const isSettled = Boolean(t.is_settled || t.isSettled || rules.includes('[SETTLED:true]'));
+  rules = rules.replace(/\[SETTLED:true\]/g, '').trim();
 
   return {
     id: t.id,
@@ -242,6 +249,7 @@ const toTournamentCamel = (t) => {
     totalSpots: Number(t.total_spots),
     joinedSpots: Number(t.joined_spots) || 0,
     status: t.status,
+    isSettled,
     roomId: t.room_id || '',
     roomPassword: t.room_password || '',
     rules: rules,
@@ -722,16 +730,31 @@ class Database {
       this.data.users[idx] = toUserCamel({ ...this.data.users[idx], ...updates, updatedAt: new Date().toISOString() });
       this.saveLocal();
 
-      // Direct write to Supabase using validated schema mapping
+      // Direct targeted update to Supabase using field-level mapping
       try {
-        const fullSnake = toUserSnake(this.data.users[idx]);
-        const updateTask = supabase.from('users').upsert(fullSnake);
-        const timeoutTask = new Promise((_, reject) => setTimeout(() => reject(new Error('User upsert timeout')), 3500));
+        const snakeFields = {};
+        if (updates.winBalance !== undefined) snakeFields.win_balance = Number(updates.winBalance);
+        if (updates.depositBalance !== undefined) snakeFields.deposit_balance = Number(updates.depositBalance);
+        if (updates.totalEarning !== undefined) snakeFields.total_earning = Number(updates.totalEarning);
+        if (updates.totalKills !== undefined) snakeFields.total_kills = Number(updates.totalKills);
+        if (updates.matchesPlayed !== undefined) snakeFields.matches_played = Number(updates.matchesPlayed);
+        if (updates.ffIgn !== undefined) snakeFields.ff_ign = updates.ffIgn;
+        if (updates.ffUid !== undefined) snakeFields.ff_uid = updates.ffUid;
+        if (updates.passwordHash !== undefined) snakeFields.password_hash = updates.passwordHash;
+        if (updates.password_hash !== undefined) snakeFields.password_hash = updates.password_hash;
+        if (updates.username !== undefined) snakeFields.username = updates.username;
+        if (updates.isBanned !== undefined) snakeFields.role = updates.isBanned ? 'banned' : (this.data.users[idx].role || 'user');
+        snakeFields.updated_at = new Date().toISOString();
+
+        const updateTask = supabase.from('users').update(snakeFields).eq('id', id);
+        const timeoutTask = new Promise((_, reject) => setTimeout(() => reject(new Error('User update timeout')), 3500));
         const { error } = await Promise.race([updateTask, timeoutTask]);
         if (error) {
-          console.error('Supabase user update error:', error.message);
+          console.warn('Supabase user update notice, falling back to upsert:', error.message);
+          const fullSnake = toUserSnake(this.data.users[idx]);
+          await supabase.from('users').upsert(fullSnake);
         } else {
-          console.log(`✅ User ${id} updated in Supabase cloud.`);
+          console.log(`✅ User ${id} updated in Supabase cloud (win: ${snakeFields.win_balance ?? 'unchanged'}, dep: ${snakeFields.deposit_balance ?? 'unchanged'}).`);
         }
       } catch (e) {
         console.error('Supabase user update exception:', e.message);
@@ -888,12 +911,16 @@ class Database {
 
   async syncJoinedPlayersByUserFromSupabase(userId) {
     try {
-      const syncTask = supabase.from('joined_players').select('*').eq('user_id', userId);
+      const syncTask = supabase.from('joined_players').select('*').eq('user_id', userId).order('joined_at', { ascending: false });
       const timeoutTask = new Promise((_, reject) => setTimeout(() => reject(new Error('User joined sync timeout')), 3000));
       const { data, error } = await Promise.race([syncTask, timeoutTask]);
 
       if (!error && Array.isArray(data)) {
         const camels = data.map(toJoinedPlayerCamel);
+        // Persist into in-memory store so subsequent reads are consistent
+        const others = this.data.joined_players.filter(j => j.userId !== userId);
+        this.data.joined_players = [...others, ...camels];
+        this.saveLocal();
         return camels;
       }
     } catch (e) {
@@ -932,20 +959,24 @@ class Database {
   }
 
   async updateJoinedPlayer(id, updates) {
-    const idx = this.data.joined_players.findIndex(jp => jp.id === id);
+    let idx = this.data.joined_players.findIndex(jp => jp.id === id);
     if (idx !== -1) {
       this.data.joined_players[idx] = { ...this.data.joined_players[idx], ...updates };
       this.saveLocal();
-
-      try {
-        const snakeUpdates = {};
-        if (updates.kills !== undefined) snakeUpdates.kills = updates.kills;
-        if (updates.winAmount !== undefined) snakeUpdates.win_amount = updates.winAmount;
-        await supabase.from('joined_players').update(snakeUpdates).eq('id', id);
-      } catch (e) {}
-      return this.data.joined_players[idx];
     }
-    return null;
+
+    try {
+      const snakeUpdates = {};
+      if (updates.kills !== undefined) snakeUpdates.kills = Number(updates.kills) || 0;
+      if (updates.winAmount !== undefined) snakeUpdates.win_amount = Number(updates.winAmount) || 0;
+      const { error } = await supabase.from('joined_players').update(snakeUpdates).eq('id', id);
+      if (error) {
+        console.warn('Supabase updateJoinedPlayer warning:', error.message);
+      }
+    } catch (e) {
+      console.warn('Supabase updateJoinedPlayer exception:', e.message);
+    }
+    return idx !== -1 ? this.data.joined_players[idx] : null;
   }
 
   // Transactions

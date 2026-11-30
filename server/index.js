@@ -1076,24 +1076,49 @@ app.post('/api/tournaments/:id/join', authenticateToken, async (req, res) => {
   }
 });
 
-// My Joined Matches (Only joined by user)
-app.get('/api/my-matches', authenticateToken, (req, res) => {
-  const userJoined = db.getJoinedMatchesByUser(req.user.id);
-  const tournaments = db.getTournaments();
+// My Joined Matches (Only joined by user - Real-time Supabase sync)
+app.get('/api/my-matches', authenticateToken, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
 
-  const joinedMatches = userJoined.map(jp => {
-    const t = tournaments.find(tour => tour.id === jp.tournamentId);
-    if (!t) return null;
-    return {
-      ...t,
-      // Room credentials revealed because this user HAS registered!
-      roomId: t.roomId,
-      roomPassword: t.roomPassword,
-      joinedRecord: jp
-    };
-  }).filter(Boolean);
+  try {
+    const [userJoined, tournaments] = await Promise.all([
+      db.syncJoinedPlayersByUserFromSupabase(req.user.id),
+      db.syncTournamentsFromSupabase()
+    ]);
 
-  return res.json(joinedMatches);
+    const joinedMatches = (userJoined || []).map(jp => {
+      const t = (tournaments || []).find(tour => tour.id === jp.tournamentId);
+      if (!t) return null;
+      return {
+        ...t,
+        // Room credentials revealed because this user HAS registered!
+        roomId: t.roomId || '',
+        roomPassword: t.roomPassword || '',
+        joinedRecord: jp
+      };
+    }).filter(Boolean);
+
+    return res.json(joinedMatches);
+  } catch (err) {
+    console.warn('my-matches sync fallback:', err.message);
+    const userJoined = db.getJoinedMatchesByUser(req.user.id);
+    const tournaments = db.getTournaments();
+
+    const joinedMatches = userJoined.map(jp => {
+      const t = tournaments.find(tour => tour.id === jp.tournamentId);
+      if (!t) return null;
+      return {
+        ...t,
+        roomId: t.roomId || '',
+        roomPassword: t.roomPassword || '',
+        joinedRecord: jp
+      };
+    }).filter(Boolean);
+
+    return res.json(joinedMatches);
+  }
 });
 
 // ==========================================
@@ -1611,12 +1636,6 @@ app.post('/api/admin/tournaments/:id/settle', requireAdmin, async (req, res) => 
       return res.status(404).json({ error: 'Tournament not found.' });
     }
 
-    if (tournament.status === 'COMPLETED') {
-      return res.status(400).json({
-        error: 'This tournament has already been settled and prizes distributed! Double settlement is blocked to prevent duplicate rewards.'
-      });
-    }
-
     const { playerKills, playerResults } = req.body;
     const killsList = Array.isArray(playerKills) ? playerKills : (Array.isArray(playerResults) ? playerResults : []);
     
@@ -1636,6 +1655,9 @@ app.post('/api/admin/tournaments/:id/settle', requireAdmin, async (req, res) => 
     // Unified Settlement: Process Kills & Event Winner Rewards for all registered players
     const winPrize = Number(tournament.winPrize) || Number(tournament.prizePool) || 0;
     const perKillRate = Number(tournament.perKill) || 0;
+    const wasAlreadySettled = Boolean(tournament.isSettled);
+
+    const updatedUserSummaries = [];
 
     for (const jp of joinedPlayers) {
       const pkObj = killsList.find(k => k.joinedPlayerId === jp.id || k.userId === jp.userId || k.id === jp.id);
@@ -1646,6 +1668,11 @@ app.post('/api/admin/tournaments/:id/settle', requireAdmin, async (req, res) => 
       const winnerReward = isWinner ? winPrize : 0;
       const totalReward = killReward + winnerReward;
 
+      const previousReward = Number(jp.winAmount) || 0;
+      const previousKills = Number(jp.kills) || 0;
+      const deltaReward = totalReward - previousReward;
+      const deltaKills = kills - previousKills;
+
       await db.updateJoinedPlayer(jp.id, {
         kills,
         winAmount: totalReward,
@@ -1655,10 +1682,16 @@ app.post('/api/admin/tournaments/:id/settle', requireAdmin, async (req, res) => 
       const user = await db.findUserByIdAsync(jp.userId);
       if (user) {
         const currentWin = Number(user.winBalance) || 0;
-        const newWin = currentWin + totalReward;
-        const updatedEarnings = (Number(user.totalEarning) || 0) + totalReward;
-        const updatedMatches = (Number(user.matchesPlayed) || 0) + 1;
-        const updatedKills = (Number(user.totalKills) || 0) + kills;
+        const currentDeposit = Number(user.depositBalance) || 0;
+        const currentEarnings = Number(user.totalEarning) || 0;
+        const currentTotalKills = Number(user.totalKills) || 0;
+
+        // Apply delta safely so double settlement is impossible, but adjustments work!
+        const newWin = Math.max(0, currentWin + deltaReward);
+        const updatedEarnings = Math.max(0, currentEarnings + deltaReward);
+        const updatedKills = Math.max(0, currentTotalKills + deltaKills);
+        const matchesPlayedIncrement = wasAlreadySettled ? 0 : 1;
+        const updatedMatches = (Number(user.matchesPlayed) || 0) + matchesPlayedIncrement;
 
         await db.updateUser(user.id, {
           winBalance: newWin,
@@ -1667,43 +1700,42 @@ app.post('/api/admin/tournaments/:id/settle', requireAdmin, async (req, res) => 
           matchesPlayed: updatedMatches
         });
 
-        if (killReward > 0) {
-          await db.createTransaction({
-            id: 'tx_' + Date.now() + Math.random().toString(36).substring(2, 5),
-            userId: user.id,
-            type: 'credit',
-            walletType: 'win',
-            amount: killReward,
-            newBalance: (Number(user.depositBalance) || 0) + currentWin + killReward,
-            date: dateFormatted,
-            txId: Math.floor(1000000 + Math.random() * 9000000).toString(),
-            description: `Kill Reward (${kills} kills @ ₹${perKillRate}/kill) in ${tournament.title} ${tournament.matchId}`,
-            createdAt: now.toISOString()
-          });
-        }
+        updatedUserSummaries.push({
+          userId: user.id,
+          username: user.username,
+          deltaReward,
+          newWinBalance: newWin
+        });
 
-        if (winnerReward > 0) {
+        // Record credit transaction if positive reward delta
+        if (deltaReward > 0) {
           await db.createTransaction({
             id: 'tx_' + Date.now() + Math.random().toString(36).substring(2, 5),
             userId: user.id,
             type: 'credit',
             walletType: 'win',
-            amount: winnerReward,
-            newBalance: (Number(user.depositBalance) || 0) + newWin,
+            amount: deltaReward,
+            newBalance: currentDeposit + newWin,
             date: dateFormatted,
             txId: Math.floor(1000000 + Math.random() * 9000000).toString(),
-            description: `Winner Prize in ${tournament.title} ${tournament.matchId}`,
+            description: `Match Reward (${kills} kills @ ₹${perKillRate}/kill${isWinner ? ' + Winner Bonus' : ''}) in ${tournament.title} ${tournament.matchId}`,
             createdAt: now.toISOString()
           });
         }
       }
     }
 
-    // Mark tournament completed
-    await db.updateTournament(tournamentId, { status: 'COMPLETED' });
+    // Mark tournament completed & settled
+    await db.updateTournament(tournamentId, {
+      status: 'COMPLETED',
+      isSettled: true
+    });
     db.saveLocal();
 
-    return res.json({ message: 'Match settled! Account money and player stats updated successfully in backend.' });
+    return res.json({
+      message: 'Match settled! Account money and player stats updated successfully in backend.',
+      updatedUsers: updatedUserSummaries
+    });
   } catch (error) {
     console.error('Settle match error:', error);
     return res.status(500).json({ error: 'Failed to settle match.' });

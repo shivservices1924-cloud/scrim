@@ -24,8 +24,15 @@ export default function Home() {
   const navigate = useNavigate();
   const { user, token } = useAuth();
 
-  const [joinedMatches, setJoinedMatches] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [joinedMatches, setJoinedMatches] = useState(() => {
+    try {
+      const stored = localStorage.getItem('rushx_cached_joined_matches');
+      return stored ? JSON.parse(stored) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+  const [loading, setLoading] = useState(false);
   const [selectedForRoom, setSelectedForRoom] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
   const [nowTs, setNowTs] = useState(Date.now());
@@ -36,13 +43,28 @@ export default function Home() {
       return;
     }
     try {
-      if (!isBackground) setLoading(true);
-      const res = await fetch('/api/my-matches', {
-        headers: { Authorization: `Bearer ${token}` }
+      if (!isBackground && joinedMatches.length === 0) setLoading(true);
+      const res = await fetch(`/api/my-matches?_t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache, no-store',
+          Authorization: `Bearer ${token}`
+        }
       });
       if (res.ok) {
         const data = await res.json();
-        setJoinedMatches(Array.isArray(data) ? data : []);
+        if (Array.isArray(data)) {
+          setJoinedMatches(prev => {
+            // Guard against temporary cold-start empty returns
+            if (data.length === 0 && prev.length > 0) {
+              return prev;
+            }
+            try {
+              localStorage.setItem('rushx_cached_joined_matches', JSON.stringify(data));
+            } catch (e) {}
+            return data;
+          });
+        }
       }
     } catch (e) {
       console.error(e);
@@ -75,11 +97,13 @@ export default function Home() {
 
   // Active / Upcoming joined tournaments
   const activeJoined = joinedMatches.filter(
-    (m) => m.status === 'UPCOMING' || m.status === 'ONGOING'
+    (m) => (m.status === 'UPCOMING' || m.status === 'ONGOING') && !m.isSettled
   );
 
-  // Completed tournament history for this player
-  const historyJoined = joinedMatches.filter((m) => m.status === 'COMPLETED');
+  // Completed tournament history for this player (persisted permanently)
+  const historyJoined = joinedMatches.filter(
+    (m) => m.status === 'COMPLETED' || m.isSettled
+  );
 
   return (
     <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0b0e14] text-white">
