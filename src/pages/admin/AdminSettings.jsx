@@ -10,6 +10,8 @@ import {
   Smartphone,
   Key,
   ShieldCheck,
+  ShieldAlert,
+  Bell,
   Upload,
   MessageCircle,
   Send,
@@ -22,7 +24,7 @@ import {
 } from 'lucide-react';
 
 export default function AdminSettings() {
-  const { adminToken } = useAuth();
+  const { admin, adminToken } = useAuth();
   const fileInputRef = useRef(null);
 
   const [settings, setSettings] = useState({
@@ -69,6 +71,45 @@ export default function AdminSettings() {
   const [passSaving, setPassSaving] = useState(false);
   const [passMsg, setPassMsg] = useState('');
   const [passError, setPassError] = useState('');
+
+  // Broadcast Notification State
+  const [notifTitle, setNotifTitle] = useState('');
+  const [notifBody, setNotifBody] = useState('');
+  const [notifSending, setNotifSending] = useState(false);
+  const [notifStatus, setNotifStatus] = useState({ type: '', text: '' });
+
+  const handleSendBroadcast = async () => {
+    if (!notifTitle.trim() || !notifBody.trim()) {
+      setNotifStatus({ type: 'error', text: 'Please enter both notification title and message.' });
+      return;
+    }
+    try {
+      setNotifSending(true);
+      setNotifStatus({ type: '', text: '' });
+      const res = await fetch('/api/admin/notifications/broadcast', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`
+        },
+        body: JSON.stringify({
+          title: notifTitle.trim(),
+          message: notifBody.trim(),
+          updateTicker: true
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to send notification.');
+      setNotifStatus({ type: 'success', text: data.message || 'Notification broadcast sent to all players!' });
+      setNotifTitle('');
+      setNotifBody('');
+      setTimeout(() => setNotifStatus({ type: '', text: '' }), 5000);
+    } catch (err) {
+      setNotifStatus({ type: 'error', text: err.message });
+    } finally {
+      setNotifSending(false);
+    }
+  };
 
   const handlePasswordChange = async (e) => {
     e.preventDefault();
@@ -563,6 +604,52 @@ export default function AdminSettings() {
           </div>
         </div>
 
+        {/* 6.5. Send Broadcast Notification to All Players */}
+        <div className="pt-4 border-t border-[#2A313E] space-y-3 bg-[#171C26] p-4 rounded-xl border border-[#2A313E]">
+          <h2 className="font-heading font-bold text-sm text-[#FF7A1A] uppercase tracking-wider flex items-center gap-2">
+            <Bell className="w-4 h-4 text-[#FF7A1A]" />
+            Send Notification Broadcast to All Players
+          </h2>
+          <p className="text-[11px] text-[#8B949E]">
+            Appears immediately in every player&apos;s Notifications feed & ticker, and triggers native browser/phone alerts for users who enabled notifications.
+          </p>
+          {notifStatus.text && (
+            <div className={`p-3 rounded-xl text-xs font-bold border ${
+              notifStatus.type === 'success'
+                ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-200'
+                : 'bg-red-950/70 border-red-500/50 text-red-200'
+            }`}>
+              {notifStatus.text}
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              maxLength={80}
+              placeholder="Title (e.g. Room ID is ready!)"
+              value={notifTitle}
+              onChange={(e) => setNotifTitle(e.target.value)}
+              className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none"
+            />
+            <input
+              type="text"
+              maxLength={220}
+              placeholder="Message (e.g. BR Solo 8 PM lobby opens in 10 mins)"
+              value={notifBody}
+              onChange={(e) => setNotifBody(e.target.value)}
+              className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={handleSendBroadcast}
+            disabled={notifSending}
+            className="py-2.5 px-5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-xs transition-all disabled:opacity-50"
+          >
+            {notifSending ? 'Sending...' : 'Send notification to all players'}
+          </button>
+        </div>
+
         {/* 7. App Version & Force Update Gate */}
         <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <div className="flex items-center justify-between">
@@ -633,7 +720,7 @@ export default function AdminSettings() {
               <ShieldAlert className="w-4 h-4 text-emerald-400" />
               Change Admin Login Password
             </h2>
-            <span className="text-[11px] text-slate-400">Username: <strong className="text-white">admin</strong></span>
+            <span className="text-[11px] text-slate-400">Username: <strong className="text-white">{admin?.username || 'rushXadminmeujjawal'}</strong></span>
           </div>
 
           {passMsg && (
@@ -661,10 +748,9 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className="block text-[11px] text-slate-400 mb-1">Current Password *</label>
+              <label className="block text-[11px] text-slate-400 mb-1">Current Password (for credential change)</label>
               <input
                 type="password"
-                required
                 placeholder="Required to save changes"
                 value={passForm.currentPassword}
                 onChange={(e) => setPassForm({ ...passForm, currentPassword: e.target.value })}

@@ -24,6 +24,7 @@ import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import ContactUs from './pages/ContactUs';
 import RulesNotice from './pages/RulesNotice';
+import Notifications from './pages/Notifications';
 import Download from './pages/Download';
 import NotFound from './pages/NotFound';
 
@@ -105,6 +106,7 @@ export default function App() {
             <Route path="/refer" element={<Navigate to="/" replace />} />
             <Route path="/leaderboard" element={<UserProtectedRoute><Leaderboard /></UserProtectedRoute>} />
             <Route path="/my-matches" element={<UserProtectedRoute><MyMatches /></UserProtectedRoute>} />
+            <Route path="/notifications" element={<UserProtectedRoute><Notifications /></UserProtectedRoute>} />
             <Route path="/profile" element={<UserProtectedRoute><Profile /></UserProtectedRoute>} />
 
             {/* Public Authentication Routes */}

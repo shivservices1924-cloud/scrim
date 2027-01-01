@@ -3,7 +3,14 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
+import ErrorBoundary from './components/ErrorBoundary';
+import { registerNotificationServiceWorker } from './utils/notifications';
 import './index.css';
+
+// Register Service Worker for PWA & native phone notifications
+if (typeof window !== 'undefined') {
+  registerNotificationServiceWorker();
+}
 
 // Global API Interceptor for Capacitor Native APK & Cloudflare / Web
 const originalFetch = window.fetch;
@@ -76,10 +83,12 @@ function wrapResponse(res) {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   </React.StrictMode>
 );

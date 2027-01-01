@@ -1245,9 +1245,10 @@ class Database {
   // Publicly exposed settings: Strictly sanitized (NO admin keys, NO owner full name / private PII)
   getPublicSettings() {
     const s = this.data.settings || DEFAULT_SETTINGS;
+    const cleanRules = String(s.rulesNotice || '').replace(/\n?\[BROADCASTS:.*\]$/s, '').trim();
     return {
-      tickerAnnouncement: s.tickerAnnouncement || '⚡ Welcome to RushX Esports! Verified Free Fire BR & CS Tournaments.',
-      rulesNotice: s.rulesNotice || '',
+      tickerAnnouncement: s.tickerAnnouncement || '⚡ Welcome to rushX Esports! Verified Free Fire BR & CS Solo/Duo Tournaments.',
+      rulesNotice: cleanRules,
       supportWhatsapp: s.supportWhatsapp || '+91 7079789108',
       supportPhone: s.supportPhone || '7079789108',
       supportTelegram: s.supportTelegram || '@RushXSupport',
@@ -1264,6 +1265,75 @@ class Database {
       updateDownloadUrl: s.updateDownloadUrl || '/download',
       updateMessage: s.updateMessage || ''
     };
+  }
+
+  // Sync settings + broadcast notifications from Supabase cloud
+  async syncSettingsFromSupabase() {
+    try {
+      const task = supabase.from('platform_settings').select('*').eq('id', 'default_settings').limit(1);
+      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Settings sync timeout')), 2500));
+      const { data, error } = await Promise.race([task, timeout]);
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const row = data[0];
+        let rawRules = String(row.rules_notice || this.data.settings.rulesNotice || '');
+        let broadcasts = this.data.settings.broadcasts || [];
+        const bMatch = rawRules.match(/\[BROADCASTS:(.*)\]$/s);
+        if (bMatch) {
+          try {
+            const parsed = JSON.parse(bMatch[1]);
+            if (Array.isArray(parsed)) broadcasts = parsed;
+          } catch {}
+          rawRules = rawRules.replace(/\n?\[BROADCASTS:.*\]$/s, '').trim();
+        }
+        this.data.settings = {
+          ...this.data.settings,
+          upiId: row.upi_id || this.data.settings.upiId,
+          upiName: row.upi_name || this.data.settings.upiName,
+          upiQrImage: row.upi_qr_image || this.data.settings.upiQrImage,
+          minDeposit: Number(row.min_deposit) || this.data.settings.minDeposit,
+          maxDeposit: Number(row.max_deposit) || this.data.settings.maxDeposit,
+          minWithdrawal: Number(row.min_withdrawal) || this.data.settings.minWithdrawal,
+          maxWithdrawal: Number(row.max_withdrawal) || this.data.settings.maxWithdrawal,
+          maxWithdrawalsPerDay: Number(row.max_withdrawals_per_day) || this.data.settings.maxWithdrawalsPerDay,
+          supportWhatsapp: row.support_whatsapp || this.data.settings.supportWhatsapp,
+          supportTelegram: row.support_telegram || this.data.settings.supportTelegram,
+          telegramUrl: row.telegram_url || this.data.settings.telegramUrl,
+          discordUrl: row.discord_url || this.data.settings.discordUrl,
+          supportEmail: row.support_email || this.data.settings.supportEmail,
+          instagramUrl: row.instagram_url || this.data.settings.instagramUrl,
+          youtubeUrl: row.youtube_url || this.data.settings.youtubeUrl,
+          tickerAnnouncement: row.ticker_announcement || this.data.settings.tickerAnnouncement,
+          rulesNotice: rawRules,
+          broadcasts
+        };
+        this.saveLocal();
+      }
+    } catch (e) {}
+    return this.data.settings;
+  }
+
+  getBroadcastNotifications() {
+    return Array.isArray(this.data.settings?.broadcasts) ? this.data.settings.broadcasts : [];
+  }
+
+  async addBroadcastNotification({ title, message, updateTicker = false }) {
+    await this.syncSettingsFromSupabase();
+    const entry = {
+      id: 'notif_bc_' + Date.now() + Math.random().toString(36).substring(2, 5),
+      type: 'announcement',
+      title: String(title).trim().slice(0, 80),
+      message: String(message).trim().slice(0, 220),
+      link: '/tournaments',
+      createdAt: new Date().toISOString()
+    };
+    const existing = this.getBroadcastNotifications();
+    const updatedList = [entry, ...existing].slice(0, 25);
+    const updates = { broadcasts: updatedList };
+    if (updateTicker) {
+      updates.tickerAnnouncement = `${entry.title}: ${entry.message}`;
+    }
+    await this.updateSettings(updates);
+    return entry;
   }
 
   // Deposit settings for authenticated players
@@ -1296,6 +1366,12 @@ class Database {
     this.saveLocal();
 
     try {
+      const cleanRules = String(this.data.settings.rulesNotice || '').replace(/\n?\[BROADCASTS:.*\]$/s, '').trim();
+      const broadcasts = Array.isArray(this.data.settings.broadcasts) ? this.data.settings.broadcasts.slice(0, 25) : [];
+      const encodedRules = broadcasts.length > 0
+        ? `${cleanRules}\n[BROADCASTS:${JSON.stringify(broadcasts)}]`
+        : cleanRules;
+
       await supabase.from('platform_settings').upsert({
         id: 'default_settings',
         upi_id: this.data.settings.upiId,
@@ -1314,7 +1390,7 @@ class Database {
         instagram_url: this.data.settings.instagramUrl,
         youtube_url: this.data.settings.youtubeUrl,
         ticker_announcement: this.data.settings.tickerAnnouncement,
-        rules_notice: this.data.settings.rulesNotice,
+        rules_notice: encodedRules,
         updated_at: new Date().toISOString()
       });
     } catch (e) {}

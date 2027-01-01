@@ -1481,12 +1481,16 @@ app.get('/api/leaderboard', (req, res) => {
 });
 
 // Public Settings: Strictly Sanitized (NO adminRecoveryKey, NO owner personal full name / private PII)
-app.get('/api/settings', (req, res) => {
+app.get('/api/settings', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  await db.syncSettingsFromSupabase();
   return res.json(db.getPublicSettings());
 });
 
 // Authenticated Deposit Info (For logged in players depositing funds)
-app.get('/api/wallet/deposit-info', authenticateToken, (req, res) => {
+app.get('/api/wallet/deposit-info', authenticateToken, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  await db.syncSettingsFromSupabase();
   return res.json(db.getDepositSettings());
 });
 
@@ -2090,13 +2094,140 @@ app.get('/api/admin/financial-stats', requireAdmin, (req, res) => {
   return res.json(stats);
 });
 
+// User Notifications Feed (Real-time Supabase sync: Room IDs, Slots, Results, Wallet, Broadcasts)
+app.get('/api/notifications', authenticateToken, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+
+  try {
+    const [userJoined, tournaments, deposits, withdrawals] = await Promise.all([
+      db.syncJoinedPlayersByUserFromSupabase(req.user.id),
+      db.syncTournamentsFromSupabase(),
+      db.syncDepositRequestsFromSupabase(req.user.id),
+      db.syncWithdrawalRequestsFromSupabase(req.user.id),
+      db.syncSettingsFromSupabase()
+    ]);
+
+    const notifications = [];
+
+    // 1. Official admin broadcasts
+    const broadcasts = db.getBroadcastNotifications();
+    for (const bc of broadcasts) {
+      notifications.push({
+        id: bc.id,
+        type: 'announcement',
+        title: bc.title,
+        message: bc.message,
+        link: bc.link || '/tournaments',
+        createdAt: bc.createdAt
+      });
+    }
+
+    // 2. Match notifications for joined tournaments
+    for (const jp of (userJoined || [])) {
+      const t = (tournaments || []).find(tour => tour.id === jp.tournamentId);
+      if (!t) continue;
+
+      if (t.roomId && t.roomPassword && t.status !== 'COMPLETED') {
+        notifications.push({
+          id: `notif_room_${t.id}_${t.roomId}`,
+          type: 'room',
+          title: 'Room ID is ready',
+          message: `${t.title} · Tap to view Room ID & Password`,
+          link: `/contest/${t.id}`,
+          createdAt: t.updatedAt || t.createdAt || jp.joinedAt
+        });
+      }
+
+      if (t.status === 'COMPLETED' || t.isSettled) {
+        const winAmt = Number(jp.winAmount) || 0;
+        const kills = Number(jp.kills) || 0;
+        notifications.push({
+          id: `notif_res_${t.id}_${winAmt}_${kills}`,
+          type: 'result',
+          title: 'Results published',
+          message: `${t.title} · ${kills} kills · ₹${winAmt} credited`,
+          link: `/contest/${t.id}`,
+          createdAt: t.updatedAt || t.createdAt || jp.joinedAt
+        });
+      }
+
+      notifications.push({
+        id: `notif_slot_${jp.id}`,
+        type: 'slot',
+        title: 'Slot confirmed',
+        message: `${t.title} · ${t.matchTime}`,
+        link: `/contest/${t.id}`,
+        createdAt: jp.joinedAt || t.createdAt
+      });
+    }
+
+    // 3. Deposit status updates
+    for (const d of (deposits || [])) {
+      const statusLabel = d.status === 'APPROVED' ? 'APPROVED' : (d.status === 'REJECTED' || d.status === 'FAILED' ? 'FAILED' : 'PENDING');
+      notifications.push({
+        id: `notif_dep_${d.id}_${statusLabel}`,
+        type: 'deposit',
+        title: `Deposit ${statusLabel}`,
+        message: `₹${d.amount} · UTR ${d.utrNumber || 'N/A'}`,
+        link: '/deposit-history',
+        createdAt: d.processedAt || d.createdAt
+      });
+    }
+
+    // 4. Withdrawal status updates
+    for (const w of (withdrawals || [])) {
+      const statusLabel = w.status === 'APPROVED' ? 'APPROVED' : (w.status === 'REJECTED' || w.status === 'FAILED' ? 'FAILED' : 'PENDING');
+      notifications.push({
+        id: `notif_wd_${w.id}_${statusLabel}`,
+        type: 'withdrawal',
+        title: `Withdrawal ${statusLabel}`,
+        message: `₹${w.amount} · ${w.upiId || 'UPI'}`,
+        link: '/withdraw-history',
+        createdAt: w.processedAt || w.createdAt
+      });
+    }
+
+    notifications.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+
+    return res.json({ notifications: notifications.slice(0, 50) });
+  } catch (err) {
+    console.error('Notifications error:', err.message);
+    return res.json({ notifications: [] });
+  }
+});
+
+// Admin: Send Broadcast Notification to All Players
+app.post('/api/admin/notifications/broadcast', requireAdmin, async (req, res) => {
+  try {
+    const { title, message, updateTicker } = req.body;
+    if (!title || !message || typeof title !== 'string' || typeof message !== 'string') {
+      return res.status(400).json({ error: 'Title and message are required.' });
+    }
+    const created = await db.addBroadcastNotification({
+      title: title.trim(),
+      message: message.trim(),
+      updateTicker: Boolean(updateTicker)
+    });
+    return res.status(201).json({
+      message: 'Notification broadcast sent to all players!',
+      notification: created
+    });
+  } catch (err) {
+    console.error('Broadcast notification error:', err.message);
+    return res.status(500).json({ error: 'Failed to send notification broadcast.' });
+  }
+});
+
 // Admin: Settings
-app.get('/api/admin/settings', requireAdmin, (req, res) => {
+app.get('/api/admin/settings', requireAdmin, async (req, res) => {
+  await db.syncSettingsFromSupabase();
   return res.json(db.getAdminSettings());
 });
 
-app.put('/api/admin/settings', requireAdmin, (req, res) => {
-  const updated = db.updateSettings(req.body);
+app.put('/api/admin/settings', requireAdmin, async (req, res) => {
+  const updated = await db.updateSettings(req.body);
   return res.json({ message: 'Settings updated successfully!', settings: updated });
 });
 
