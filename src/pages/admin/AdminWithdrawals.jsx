@@ -156,7 +156,7 @@ export default function AdminWithdrawals() {
                         <span
                           className={`block font-heading font-extrabold text-[9px] px-2 py-0.5 rounded-full uppercase mt-1 ${
                             w.status === 'PENDING'
-                              ? 'bg-amber-950 text-amber-400 border border-amber-500/40 animate-pulse'
+                              ? 'bg-[#FF7A1A]/15 text-[#FF7A1A] border border-[#FF7A1A]/40 animate-pulse'
                               : w.status === 'APPROVED'
                               ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
                               : 'bg-red-950 text-red-400 border border-red-500/40'
@@ -278,7 +278,7 @@ export default function AdminWithdrawals() {
                           <span
                             className={`font-heading font-extrabold text-[10px] px-2 py-0.5 rounded-full uppercase ${
                               w.status === 'PENDING'
-                                ? 'bg-amber-950 text-amber-400 border border-amber-500/40 animate-pulse'
+                                ? 'bg-[#FF7A1A]/15 text-[#FF7A1A] border border-[#FF7A1A]/40 animate-pulse'
                                 : w.status === 'APPROVED'
                                 ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
                                 : 'bg-red-950 text-red-400 border border-red-500/40'

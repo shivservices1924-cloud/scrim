@@ -66,7 +66,7 @@ export default function DepositHistory() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/wallet')}
-            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-slate-300 transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] flex items-center justify-center text-slate-300 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -144,8 +144,8 @@ export default function DepositHistory() {
 
                     <div>
                       {isPending && (
-                        <span className="bg-amber-950/90 border border-amber-400 text-amber-300 font-heading font-black text-xs px-3 py-1 rounded-full flex items-center gap-1.5 shadow-lg shadow-amber-950/50">
-                          <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span className="bg-[#FF7A1A]/15/90 border border-amber-400 text-amber-300 font-heading font-black text-xs px-3 py-1 rounded-full flex items-center gap-1.5 shadow-lg shadow-amber-950/50">
+                          <span className="w-2 h-2 rounded-full bg-[#FF7A1A] animate-ping"></span>
                           <span>PENDING</span>
                         </span>
                       )}

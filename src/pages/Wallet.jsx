@@ -78,7 +78,7 @@ export default function Wallet() {
           <button
             onClick={() => navigate('/')}
             aria-label="Go back"
-            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -144,14 +144,14 @@ export default function Wallet() {
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => navigate('/deposit-history')}
-            className="py-2.5 px-3 rounded-xl bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
+            className="py-2.5 px-3 rounded-xl bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
           >
             <History className="w-3.5 h-3.5 text-[#FF7A1A]" />
             <span>Deposit History</span>
           </button>
           <button
             onClick={() => navigate('/withdraw-history')}
-            className="py-2.5 px-3 rounded-xl bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
+            className="py-2.5 px-3 rounded-xl bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
           >
             <History className="w-3.5 h-3.5 text-[#FF7A1A]" />
             <span>Withdraw History</span>
@@ -207,7 +207,7 @@ export default function Wallet() {
                             {title}
                           </h4>
                           {isPending && (
-                            <span className="text-[9px] font-bold text-amber-400 bg-amber-950/60 border border-amber-500/40 px-1.5 rounded">
+                            <span className="text-[9px] font-bold text-[#FF7A1A] bg-[#FF7A1A]/15 border border-[#FF7A1A]/40 px-1.5 rounded">
                               PENDING
                             </span>
                           )}

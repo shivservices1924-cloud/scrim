@@ -121,7 +121,7 @@ export default function Deposit() {
           <button
             onClick={() => navigate('/wallet')}
             aria-label="Back to Wallet"
-            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -132,7 +132,7 @@ export default function Deposit() {
 
         <button
           onClick={() => navigate('/deposit-history')}
-          className="text-xs font-heading font-black text-[#FF7A1A] bg-[#171C26] hover:bg-[#1a202e] border border-[#FF7A1A]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+          className="text-xs font-heading font-black text-[#FF7A1A] bg-[#171C26] hover:bg-[#1E2533] border border-[#FF7A1A]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
         >
           <History className="w-3.5 h-3.5" />
           <span>History</span>
@@ -283,7 +283,7 @@ export default function Deposit() {
               type="file"
               accept="image/*"
               onChange={(e) => setScreenshot(e.target.files[0] || null)}
-              className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#1a202e] file:text-[#FF7A1A] hover:file:bg-[#222a3d] cursor-pointer"
+              className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#1E2533] file:text-[#FF7A1A] hover:file:bg-[#222a3d] cursor-pointer"
             />
           </div>
 

@@ -68,33 +68,33 @@ export default function DownloadPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0e14] text-white pb-24 selection:bg-[#F5C400] selection:text-black">
+    <div className="min-h-screen bg-[#0E1117] text-white pb-24 selection:bg-[#FF7A1A] selection:text-black">
       <SEO
         title="Download Official App (Android & iOS) • RushX Esports"
         description="Download RushX official APK for Android or install 1-click PWA for iOS. Instant match alerts, faster Room ID access, and zero lag."
         path="/download"
       />
       {/* Top Header */}
-      <header className="px-4 py-3.5 sticky top-0 z-40 bg-[#0b0e14]/90 backdrop-blur-md border-b border-[#1f2738] max-w-md mx-auto flex items-center justify-between">
+      <header className="px-4 py-3.5 sticky top-0 z-40 bg-[#0E1117]/90 backdrop-blur-md border-b border-[#2A313E] max-w-md mx-auto flex items-center justify-between">
         <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => navigate('/')}>
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border border-[#F5C400] p-1 flex items-center justify-center overflow-hidden shadow-md">
+          <div className="w-9 h-9 rounded-2xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border border-[#FF7A1A] p-1 flex items-center justify-center overflow-hidden shadow-md">
             <img src="/logo.svg" alt="RushX" className="w-full h-full object-contain" />
           </div>
           <span className="font-heading font-black tracking-widest text-sm text-white">
-            RUSH<span className="text-[#F5C400]">X</span> ESPORTS
+            RUSH<span className="text-[#FF7A1A]">X</span> ESPORTS
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={handleDownloadAndroid}
-            className="bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-xs px-3.5 py-1.5 rounded-full shadow-lg shadow-amber-500/20 transition-transform active:scale-95 uppercase tracking-wider"
+            className="bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-xs px-3.5 py-1.5 rounded-full shadow-lg shadow-amber-500/20 transition-transform active:scale-95 uppercase tracking-wider"
           >
             Download APK
           </button>
           <button
             onClick={() => navigate('/')}
-            className="w-8 h-8 rounded-full bg-[#121620] border border-[#1f2738] flex items-center justify-center text-slate-300 hover:text-white"
+            className="w-8 h-8 rounded-full bg-[#171C26] border border-[#2A313E] flex items-center justify-center text-slate-300 hover:text-white"
             title="Open Web App"
           >
             <Sun className="w-4 h-4" />
@@ -109,10 +109,10 @@ export default function DownloadPage() {
         <div className="text-center pt-2">
           <div className="relative mx-auto w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
             {/* Glowing gold shield aura */}
-            <div className="absolute inset-0 bg-[#F5C400]/20 rounded-full blur-2xl animate-pulse"></div>
+            <div className="absolute inset-0 bg-[#FF7A1A]/20 rounded-full blur-2xl animate-pulse"></div>
 
             {/* Emblem container: Gold-Bordered Championship Medallion */}
-            <div className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border-2 border-[#F5C400] p-4 shadow-2xl shadow-amber-500/20 flex items-center justify-center overflow-hidden">
+            <div className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border-2 border-[#FF7A1A] p-4 shadow-2xl shadow-amber-500/20 flex items-center justify-center overflow-hidden">
               <img
                 src="/logo.svg"
                 alt="RushX Esports Emblem"
@@ -122,19 +122,19 @@ export default function DownloadPage() {
           </div>
 
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 bg-[#121620] border border-[#1f2738] px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-200 mt-4 shadow-inner">
+          <div className="inline-flex items-center gap-2 bg-[#171C26] border border-[#2A313E] px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-200 mt-4 shadow-inner">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span>Live Free Fire tournaments</span>
           </div>
 
           {/* Heading */}
           <h1 className="font-heading font-black text-3xl sm:text-4xl text-white tracking-wider mt-4">
-            RUSHX <span className="text-[#F5C400]">TOURNAMENTS</span>
+            RUSHX <span className="text-[#FF7A1A]">TOURNAMENTS</span>
           </h1>
 
           {/* Tagline */}
           <p className="font-heading font-bold text-base sm:text-lg text-white mt-1">
-            Every kill counts. <span className="text-[#F5C400] font-black">Every win pays.</span>
+            Every kill counts. <span className="text-[#FF7A1A] font-black">Every win pays.</span>
           </p>
 
           {/* Subtitle */}
@@ -148,7 +148,7 @@ export default function DownloadPage() {
           {/* Button 1: Download for Android */}
           <button
             onClick={handleDownloadAndroid}
-            className="w-full py-3.5 px-3 rounded-2xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-xs sm:text-sm tracking-wide shadow-xl shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 uppercase"
+            className="w-full py-3.5 px-3 rounded-2xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-xs sm:text-sm tracking-wide shadow-xl shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 uppercase"
           >
             <Download className="w-4 h-4" />
             <span>Download APK</span>
@@ -157,17 +157,17 @@ export default function DownloadPage() {
           {/* Button 2: Play for iOS */}
           <button
             onClick={handlePlayIos}
-            className="w-full py-3.5 px-3 rounded-2xl bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] text-white font-heading font-black text-xs sm:text-sm tracking-wide shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 uppercase"
+            className="w-full py-3.5 px-3 rounded-2xl bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] text-white font-heading font-black text-xs sm:text-sm tracking-wide shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 uppercase"
           >
-            <Smartphone className="w-4 h-4 text-[#F5C400]" />
+            <Smartphone className="w-4 h-4 text-[#FF7A1A]" />
             <span>Play for iOS</span>
           </button>
         </div>
 
         {/* 1-Click Chrome Install Banner */}
-        <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-3.5 flex items-center justify-between shadow-lg">
+        <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-3.5 flex items-center justify-between shadow-lg">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#F5C400]/20 text-[#F5C400] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#FF7A1A]/20 text-[#FF7A1A] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
@@ -186,7 +186,7 @@ export default function DownloadPage() {
         {/* Metric Counter Cards */}
         <div className="grid grid-cols-2 gap-3">
           {/* Card 1: Fast UPI Payouts */}
-          <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-1 shadow-md">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-1 shadow-md">
             <h3 className="font-heading font-black text-2xl text-emerald-400">Instant</h3>
             <div className="flex items-center gap-1.5 text-xs text-slate-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -195,7 +195,7 @@ export default function DownloadPage() {
           </div>
 
           {/* Card 2: Real Open Tournaments */}
-          <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-1 shadow-md">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-1 shadow-md">
             <h3 className="font-heading font-black text-2xl text-white">{tournamentsCount}</h3>
             <div className="flex items-center gap-1.5 text-xs text-slate-400">
               <span className={`w-2 h-2 rounded-full ${tournamentsCount > 0 ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`}></span>
@@ -205,13 +205,13 @@ export default function DownloadPage() {
         </div>
 
         {/* Harmful Warning Explainer & Installation Guide */}
-        <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-3">
+        <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-3">
           <div
             onClick={() => setShowHarmfulGuide(!showHarmfulGuide)}
             className="flex items-center justify-between cursor-pointer"
           >
             <div className="flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-[#F5C400]" />
+              <ShieldAlert className="w-4 h-4 text-[#FF7A1A]" />
               <h3 className="font-heading font-bold text-xs text-white uppercase tracking-wider">
                 How to Install APK Safely
               </h3>
@@ -220,22 +220,22 @@ export default function DownloadPage() {
           </div>
 
           <p className="text-[11px] text-slate-300 leading-relaxed">
-            Google Chrome shows a default warning <span className="text-[#F5C400] font-bold">"File might be harmful"</span> for <b>any</b> APK downloaded outside Google Play Store. RushX APK is 100% verified, virus-free, and safe.
+            Google Chrome shows a default warning <span className="text-[#FF7A1A] font-bold">"File might be harmful"</span> for <b>any</b> APK downloaded outside Google Play Store. RushX APK is 100% verified, virus-free, and safe.
           </p>
 
           {showHarmfulGuide && (
-            <div className="pt-2 border-t border-[#1f2738] space-y-2 text-xs text-slate-300">
+            <div className="pt-2 border-t border-[#2A313E] space-y-2 text-xs text-slate-300">
               <div className="space-y-2">
-                <div className="flex items-start gap-2 bg-[#0b0e14] p-2.5 rounded-xl border border-[#1f2738]">
-                  <span className="w-5 h-5 rounded-full bg-[#F5C400] text-black font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <div className="flex items-start gap-2 bg-[#0E1117] p-2.5 rounded-xl border border-[#2A313E]">
+                  <span className="w-5 h-5 rounded-full bg-[#FF7A1A] text-black font-bold text-xs flex items-center justify-center shrink-0">1</span>
                   <p>When downloading, tap <b>"Download anyway"</b> on the browser prompt.</p>
                 </div>
-                <div className="flex items-start gap-2 bg-[#0b0e14] p-2.5 rounded-xl border border-[#1f2738]">
-                  <span className="w-5 h-5 rounded-full bg-[#F5C400] text-black font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                <div className="flex items-start gap-2 bg-[#0E1117] p-2.5 rounded-xl border border-[#2A313E]">
+                  <span className="w-5 h-5 rounded-full bg-[#FF7A1A] text-black font-bold text-xs flex items-center justify-center shrink-0">2</span>
                   <p>Open the downloaded APK and tap <b>"Settings"</b> → Enable <b>"Allow from this source"</b>.</p>
                 </div>
-                <div className="flex items-start gap-2 bg-[#0b0e14] p-2.5 rounded-xl border border-[#1f2738]">
-                  <span className="w-5 h-5 rounded-full bg-[#F5C400] text-black font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                <div className="flex items-start gap-2 bg-[#0E1117] p-2.5 rounded-xl border border-[#2A313E]">
+                  <span className="w-5 h-5 rounded-full bg-[#FF7A1A] text-black font-bold text-xs flex items-center justify-center shrink-0">3</span>
                   <p>If Google Play Protect popup appears, tap <b>"More details"</b> → <b>"Install anyway"</b>.</p>
                 </div>
               </div>
@@ -246,8 +246,8 @@ export default function DownloadPage() {
         {/* iOS User Guide Modal */}
         {showIosGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-            <div className="bg-[#121620] border border-[#1f2738] rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative text-center">
-              <div className="w-12 h-12 rounded-2xl bg-[#F5C400]/20 text-[#F5C400] mx-auto flex items-center justify-center">
+            <div className="bg-[#171C26] border border-[#2A313E] rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative text-center">
+              <div className="w-12 h-12 rounded-2xl bg-[#FF7A1A]/20 text-[#FF7A1A] mx-auto flex items-center justify-center">
                 <Smartphone className="w-6 h-6" />
               </div>
 
@@ -255,21 +255,21 @@ export default function DownloadPage() {
                 How to Play on Apple iOS (iPhone/iPad)
               </h3>
 
-              <div className="text-left text-xs text-slate-300 space-y-2.5 bg-[#0b0e14] p-3.5 rounded-2xl border border-[#1f2738]">
+              <div className="text-left text-xs text-slate-300 space-y-2.5 bg-[#0E1117] p-3.5 rounded-2xl border border-[#2A313E]">
                 <p className="flex items-start gap-2">
-                  <span className="font-bold text-[#F5C400]">1.</span>
+                  <span className="font-bold text-[#FF7A1A]">1.</span>
                   <span>Open Safari browser and visit <b>rushx.in</b> (or this link).</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-bold text-[#F5C400]">2.</span>
+                  <span className="font-bold text-[#FF7A1A]">2.</span>
                   <span>Tap the <b>Share button</b> (the square with an arrow pointing up at the bottom).</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-bold text-[#F5C400]">3.</span>
+                  <span className="font-bold text-[#FF7A1A]">3.</span>
                   <span>Scroll down and tap <b>"Add to Home Screen"</b>.</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-bold text-[#F5C400]">4.</span>
+                  <span className="font-bold text-[#FF7A1A]">4.</span>
                   <span>Tap <b>"Add"</b>. RushX icon will appear on your iPhone screen like a regular app!</span>
                 </p>
               </div>
@@ -283,7 +283,7 @@ export default function DownloadPage() {
                 </button>
                 <button
                   onClick={() => navigate('/')}
-                  className="w-1/2 py-2.5 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-xs"
+                  className="w-1/2 py-2.5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-xs"
                 >
                   Open Web App
                 </button>
@@ -294,17 +294,17 @@ export default function DownloadPage() {
 
         {/* Feature Highlights */}
         <div className="grid grid-cols-3 gap-2 text-center text-[11px] pt-2">
-          <div className="bg-[#121620] p-2.5 rounded-xl border border-[#1f2738]">
+          <div className="bg-[#171C26] p-2.5 rounded-xl border border-[#2A313E]">
             <ShieldCheck className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
             <span className="font-bold text-white block">Anti-Cheat</span>
             <span className="text-[10px] text-slate-400">Fair Play</span>
           </div>
-          <div className="bg-[#121620] p-2.5 rounded-xl border border-[#1f2738]">
-            <Zap className="w-4 h-4 text-[#F5C400] mx-auto mb-1" />
+          <div className="bg-[#171C26] p-2.5 rounded-xl border border-[#2A313E]">
+            <Zap className="w-4 h-4 text-[#FF7A1A] mx-auto mb-1" />
             <span className="font-bold text-white block">Instant UPI</span>
             <span className="text-[10px] text-slate-400">Fast Payouts</span>
           </div>
-          <div className="bg-[#121620] p-2.5 rounded-xl border border-[#1f2738]">
+          <div className="bg-[#171C26] p-2.5 rounded-xl border border-[#2A313E]">
             <Award className="w-4 h-4 text-cyan-400 mx-auto mb-1" />
             <span className="font-bold text-white block">₹18/₹36 Kill</span>
             <span className="text-[10px] text-slate-400">High Rewards</span>

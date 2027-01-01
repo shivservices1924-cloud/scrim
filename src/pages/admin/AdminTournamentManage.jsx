@@ -191,12 +191,12 @@ export default function AdminTournamentManage() {
       <div className="flex items-center gap-3">
         <button
           onClick={() => navigate('/control-room-777/tournaments')}
-          className="w-9 h-9 rounded-full bg-[#122044] hover:bg-[#182b5c] border border-blue-500/30 flex items-center justify-center text-blue-300"
+          className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#232B3B] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A]"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
-          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest">
+          <span className="text-[10px] font-bold text-[#FF7A1A] uppercase tracking-widest">
             {tournament.gameType} {tournament.matchType} • {tournament.matchId} • MAP: {tournament.map || 'BERMUDA'}
           </span>
           <h1 className="font-heading font-black text-xl text-white">
@@ -239,7 +239,7 @@ export default function AdminTournamentManage() {
         </div>
 
         <div className="bg-[#171C26] p-3 rounded-xl border border-[#2A313E] text-xs text-slate-300 flex items-center gap-2">
-          <Lock className="w-4 h-4 text-amber-400 shrink-0" />
+          <Lock className="w-4 h-4 text-[#FF7A1A] shrink-0" />
           <span>
             <b>Privacy Guarantee:</b> These credentials will <u>ONLY</u> be visible to players who have successfully registered and paid the entry fee for this tournament.
           </span>
@@ -304,7 +304,7 @@ export default function AdminTournamentManage() {
       <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-5 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-white font-heading font-bold text-base">
-            <Crosshair className="w-5 h-5 text-amber-400" />
+            <Crosshair className="w-5 h-5 text-[#FF7A1A]" />
             <span>Player Kills & Winner Money Settlement</span>
           </div>
 
@@ -314,7 +314,7 @@ export default function AdminTournamentManage() {
                 ✓ Settled & Completed
               </span>
             )}
-            <span className="text-xs bg-[#172033] border border-[#2A313E]/40 px-3 py-1 rounded-full text-blue-300 font-bold">
+            <span className="text-xs bg-[#172033] border border-[#2A313E]/40 px-3 py-1 rounded-full text-[#FF7A1A] font-bold">
               {joinedPlayers.length} Registered Players
             </span>
           </div>
@@ -330,7 +330,7 @@ export default function AdminTournamentManage() {
           </div>
           <div>
             {tournament.gameType === 'BR' ? (
-              <span className="text-amber-400 font-bold">₹{tournament.perKill} per kill payout</span>
+              <span className="text-[#FF7A1A] font-bold">₹{tournament.perKill} per kill payout</span>
             ) : (
               <span className="text-emerald-400 font-bold">₹{tournament.winPrize || tournament.prizePool} Winner Payout</span>
             )}
@@ -391,7 +391,7 @@ export default function AdminTournamentManage() {
                             className="w-14 bg-[#171C26] border border-[#2A313E] rounded-lg px-2 py-1 text-center font-heading font-black text-white text-sm focus:border-amber-400 focus:outline-none"
                           />
                           {perKillRate > 0 && (
-                            <span className="text-xs font-bold text-amber-400">
+                            <span className="text-xs font-bold text-[#FF7A1A]">
                               (₹{killEarning})
                             </span>
                           )}
@@ -402,7 +402,7 @@ export default function AdminTournamentManage() {
                       {(winPrize > 0 || tournament.gameType !== 'BR') && (
                         <label className={`flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl border transition-all ${
                           isSelectedWinner
-                            ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                            ? 'bg-[#FF7A1A]/20 border-amber-400 text-amber-300'
                             : 'bg-[#0E1117] border-[#2A313E] text-slate-300 hover:border-amber-400/40'
                         }`}>
                           <input
@@ -431,7 +431,7 @@ export default function AdminTournamentManage() {
               })}
             </div>
 
-            <div className="bg-amber-950/30 border border-amber-500/30 p-3 rounded-xl text-xs text-amber-200">
+            <div className="bg-[#FF7A1A]/15/30 border border-[#FF7A1A]/30 p-3 rounded-xl text-xs text-amber-200">
               ⚡ Clicking <b>"Distribute Rewards & Update Player Wallets"</b> will instantly calculate kill rewards & winner prize pools, credit them straight into players' <b>Win Balances</b> (which they can withdraw), record official credit transactions, update their profile stats, and mark this tournament as <b>COMPLETED</b>.
             </div>
 

@@ -140,7 +140,7 @@ export default function Withdraw() {
           <button
             onClick={() => navigate('/wallet')}
             aria-label="Back to Wallet"
-            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1E2533] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -151,7 +151,7 @@ export default function Withdraw() {
 
         <button
           onClick={() => navigate('/withdraw-history')}
-          className="text-xs font-heading font-black text-[#FF7A1A] bg-[#171C26] hover:bg-[#1a202e] border border-[#FF7A1A]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+          className="text-xs font-heading font-black text-[#FF7A1A] bg-[#171C26] hover:bg-[#1E2533] border border-[#FF7A1A]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
         >
           <History className="w-3.5 h-3.5" />
           <span>History</span>
@@ -368,7 +368,7 @@ export default function Withdraw() {
                     <span className="font-bold text-white block">₹{Math.abs(w.amount)}</span>
                     <span className="text-[10px] text-slate-400">{w.description || 'Withdrawal'}</span>
                   </div>
-                  <span className="text-[10px] font-bold text-amber-400 bg-amber-950/40 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[#FF7A1A] bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 px-2 py-0.5 rounded-full">
                     {w.status || 'Pending'}
                   </span>
                 </div>

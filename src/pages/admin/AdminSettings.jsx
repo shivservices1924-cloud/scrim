@@ -453,7 +453,7 @@ export default function AdminSettings() {
 
         {/* 4. Deposit & Withdrawal Single-Transaction Limits */}
         <div className="pt-4 border-t border-[#2A313E] space-y-4">
-          <h2 className="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider">
+          <h2 className="font-heading font-bold text-sm text-[#FF7A1A] uppercase tracking-wider">
             Deposit & Withdrawal Rules & Single-Transaction Limits
           </h2>
 
@@ -475,7 +475,7 @@ export default function AdminSettings() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Max One-Time Deposit (₹) <span className="text-amber-400 font-bold">*</span>
+                Max One-Time Deposit (₹) <span className="text-[#FF7A1A] font-bold">*</span>
               </label>
               <input
                 type="number"
@@ -486,7 +486,7 @@ export default function AdminSettings() {
                 onChange={(e) => setSettings({ ...settings, maxDeposit: Number(e.target.value) })}
                 className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-sm text-amber-300 font-bold"
               />
-              <span className="text-[10px] text-amber-400 font-semibold">Strict Max: ₹500</span>
+              <span className="text-[10px] text-[#FF7A1A] font-semibold">Strict Max: ₹500</span>
             </div>
 
             <div>
@@ -506,7 +506,7 @@ export default function AdminSettings() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Max One-Time Withdrawal (₹) <span className="text-amber-400 font-bold">*</span>
+                Max One-Time Withdrawal (₹) <span className="text-[#FF7A1A] font-bold">*</span>
               </label>
               <input
                 type="number"
@@ -517,7 +517,7 @@ export default function AdminSettings() {
                 onChange={(e) => setSettings({ ...settings, maxWithdrawal: Number(e.target.value) })}
                 className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-sm text-amber-300 font-bold"
               />
-              <span className="text-[10px] text-amber-400 font-semibold">Strict Max: ₹1,000</span>
+              <span className="text-[10px] text-[#FF7A1A] font-semibold">Strict Max: ₹1,000</span>
             </div>
           </div>
         </div>
@@ -526,8 +526,8 @@ export default function AdminSettings() {
         <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-amber-400" />
+              <h2 className="font-heading font-bold text-sm text-[#FF7A1A] uppercase tracking-wider flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-[#FF7A1A]" />
                 Leaderboard Visibility & Player Access
               </h2>
               <p className="text-[11px] text-slate-400 mt-0.5">
@@ -550,7 +550,7 @@ export default function AdminSettings() {
 
         {/* 6. Marquee Ticker & Notice Rules */}
         <div className="pt-4 border-t border-[#2A313E] space-y-4">
-          <h2 className="font-heading font-bold text-sm text-purple-400 uppercase tracking-wider">
+          <h2 className="font-heading font-bold text-sm text-[#FF7A1A] uppercase tracking-wider">
             Live Marquee Announcement Ticker
           </h2>
           <div>
@@ -610,8 +610,8 @@ export default function AdminSettings() {
 
         {/* 8. Master Security Recovery Key */}
         <div className="pt-4 border-t border-[#2A313E] space-y-4">
-          <h2 className="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
-            <Key className="w-4 h-4 text-amber-400" />
+          <h2 className="font-heading font-bold text-sm text-[#FF7A1A] uppercase tracking-wider flex items-center gap-2">
+            <Key className="w-4 h-4 text-[#FF7A1A]" />
             Master Security Recovery Key
           </h2>
           <div>

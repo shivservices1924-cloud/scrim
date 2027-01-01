@@ -343,7 +343,7 @@ export default function AdminTournaments() {
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="bg-blue-600/30 text-blue-400 border border-blue-500/30 text-[10px] font-heading font-bold px-2 py-0.5 rounded uppercase">
+                      <span className="bg-[#FF7A1A]/15 text-[#FF7A1A] border border-[#2A313E] text-[10px] font-heading font-bold px-2 py-0.5 rounded uppercase">
                         {t.category ? t.category.replace('_', ' ') : t.gameType}
                       </span>
                       <span className="text-xs text-slate-400 font-mono">{t.matchId}</span>
@@ -353,9 +353,9 @@ export default function AdminTournaments() {
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                           t.status === 'UPCOMING'
-                            ? 'bg-blue-950 text-blue-400 border border-blue-500/30'
+                            ? 'bg-[#1D2432] text-[#FF7A1A] border border-[#2A313E]'
                             : t.status === 'ONGOING'
-                            ? 'bg-amber-950 text-amber-400 border border-amber-500/30'
+                            ? 'bg-[#FF7A1A]/15 text-[#FF7A1A] border border-[#FF7A1A]/30'
                             : 'bg-slate-800 text-slate-400'
                         }`}
                       >
@@ -369,14 +369,14 @@ export default function AdminTournaments() {
 
                     {/* Notice if set */}
                     {t.noticeMsg && (
-                      <p className="text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded px-2 py-1 mt-1 inline-block">
+                      <p className="text-xs text-amber-300 bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 rounded px-2 py-1 mt-1 inline-block">
                         📢 Notice: {t.noticeMsg}
                       </p>
                     )}
 
                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 mt-1">
                       <span>Time: <b className="text-slate-200">{t.matchTime}</b></span>
-                      <span>Entry: <b className="text-amber-400">₹{t.entryFee}</b></span>
+                      <span>Entry: <b className="text-[#FF7A1A]">₹{t.entryFee}</b></span>
                       <span>
                         {t.perKill > 0 ? `Kill: ₹${t.perKill}` : `Win: ₹${t.winPrize || t.prizePool}`}
                       </span>
@@ -394,7 +394,7 @@ export default function AdminTournaments() {
                       setNoticeModal(t);
                       setNoticeText(t.noticeMsg || '');
                     }}
-                    className="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 font-heading font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1 shadow"
+                    className="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-[#FF7A1A]/40 font-heading font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1 shadow"
                     title="Update Announcement Notice"
                   >
                     <span>📢 Notice</span>
@@ -465,7 +465,7 @@ export default function AdminTournaments() {
                 <button
                   type="submit"
                   disabled={savingNotice}
-                  className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-heading font-extrabold text-xs shadow"
+                  className="px-5 py-2 rounded-xl bg-[#FF7A1A] hover:bg-[#FF7A1A] text-[#0E1117] font-heading font-extrabold text-xs shadow"
                 >
                   {savingNotice ? 'Saving...' : 'Save & Broadcast'}
                 </button>
@@ -495,7 +495,7 @@ export default function AdminTournaments() {
 
             {/* Quick Presets Buttons */}
             <div className="bg-[#0E1117] p-3 rounded-xl border border-[#2A313E] mb-5 space-y-2">
-              <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wide flex items-center gap-1">
+              <span className="text-[11px] font-bold text-[#FF7A1A] uppercase tracking-wide flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> 1-Click Required Presets (Bermuda):
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
@@ -671,7 +671,7 @@ export default function AdminTournaments() {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Exact Match Date & Time <span className="text-amber-400">* (Auto-expires at this exact minute)</span>
+                  Exact Match Date & Time <span className="text-[#FF7A1A]">* (Auto-expires at this exact minute)</span>
                 </label>
                 <input
                   type="datetime-local"

@@ -60,7 +60,7 @@ export default function VersionGate({ children }) {
         <div className="max-w-md w-full text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
           <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-red-600 p-1 mx-auto shadow-2xl shadow-red-600/30">
             <div className="w-full h-full bg-[#10051e] rounded-[22px] flex items-center justify-center">
-              <ShieldAlert className="w-10 h-10 text-amber-400 animate-pulse" />
+              <ShieldAlert className="w-10 h-10 text-[#FF7A1A] animate-pulse" />
             </div>
           </div>
 
@@ -76,8 +76,8 @@ export default function VersionGate({ children }) {
             </p>
           </div>
 
-          <div className="bg-[#0b1326] border border-blue-900/60 rounded-2xl p-4 text-xs space-y-2 text-slate-300">
-            <div className="flex justify-between items-center py-1 border-b border-blue-900/40">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 text-xs space-y-2 text-slate-300">
+            <div className="flex justify-between items-center py-1 border-b border-[#2A313E]">
               <span className="text-slate-400">Your App Version:</span>
               <span className="font-mono text-red-400 font-bold">v{CURRENT_CLIENT_VERSION} (Outdated)</span>
             </div>

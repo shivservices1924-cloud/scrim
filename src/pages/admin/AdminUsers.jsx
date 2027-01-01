@@ -227,7 +227,7 @@ export default function AdminUsers() {
 
                   <div className="flex items-center justify-between text-[11px] text-slate-400">
                     <span>Played: <b className="text-white">{u.matchesPlayed || 0}</b> Matches</span>
-                    <span className="text-amber-400 font-bold">{u.totalKills || 0} Kills</span>
+                    <span className="text-[#FF7A1A] font-bold">{u.totalKills || 0} Kills</span>
                   </div>
 
                   {/* Action Buttons */}
@@ -262,7 +262,7 @@ export default function AdminUsers() {
                         setWinAdj(0);
                         setNote('');
                       }}
-                      className="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-heading font-black text-xs active:scale-95 flex items-center justify-center gap-1.5 shadow"
+                      className="py-2.5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-white font-heading font-black text-xs active:scale-95 flex items-center justify-center gap-1.5 shadow"
                     >
                       <Edit3 className="w-4 h-4" />
                       <span>Adjust Balance</span>
@@ -342,7 +342,7 @@ export default function AdminUsers() {
                       </td>
                       <td className="p-3.5 text-slate-300">
                         <div>{u.matchesPlayed || 0} Matches</div>
-                        <div className="text-[11px] text-amber-400 font-semibold">{u.totalKills || 0} Kills</div>
+                        <div className="text-[11px] text-[#FF7A1A] font-semibold">{u.totalKills || 0} Kills</div>
                       </td>
                       <td className="p-3.5 text-right">
                         <div className="flex items-center justify-end gap-1.5">
@@ -378,7 +378,7 @@ export default function AdminUsers() {
                               setWinAdj(0);
                               setNote('');
                             }}
-                            className="bg-blue-600 hover:bg-blue-500 text-white font-heading font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1"
+                            className="bg-[#FF7A1A] hover:bg-[#FF8F38] text-white font-heading font-bold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             <span>Adjust</span>
@@ -408,7 +408,7 @@ export default function AdminUsers() {
             <h3 className="font-heading font-black text-lg text-white mb-1">
               Adjust Player Balance
             </h3>
-            <p className="text-xs text-blue-300 mb-4">
+            <p className="text-xs text-[#FF7A1A] mb-4">
               Player: <b>{adjustingUser.username}</b> (UID: {adjustingUser.ffUid})
             </p>
 

@@ -146,7 +146,7 @@ export default function AdminDeposits() {
                       <span
                         className={`block font-heading font-extrabold text-[9px] px-2 py-0.5 rounded-full uppercase mt-1 ${
                           d.status === 'PENDING'
-                            ? 'bg-amber-950 text-amber-400 border border-amber-500/40 animate-pulse'
+                            ? 'bg-[#FF7A1A]/15 text-[#FF7A1A] border border-[#FF7A1A]/40 animate-pulse'
                             : d.status === 'APPROVED'
                             ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
                             : 'bg-red-950 text-red-400 border border-red-500/40'
@@ -164,7 +164,7 @@ export default function AdminDeposits() {
                     {d.screenshotUrl ? (
                       <button
                         onClick={() => setSelectedProof(d.screenshotUrl)}
-                        className="flex items-center gap-1 text-xs text-purple-400 bg-purple-950/60 border border-[#2A313E]/60 px-2.5 py-1 rounded-lg font-semibold active:scale-95"
+                        className="flex items-center gap-1 text-xs text-[#FF7A1A] bg-[#FF7A1A]/15 border border-[#2A313E]/60 px-2.5 py-1 rounded-lg font-semibold active:scale-95"
                       >
                         <ImageIcon className="w-3.5 h-3.5" />
                         <span>View Screenshot</span>
@@ -234,7 +234,7 @@ export default function AdminDeposits() {
                         {d.screenshotUrl ? (
                           <button
                             onClick={() => setSelectedProof(d.screenshotUrl)}
-                            className="flex items-center gap-1 text-[11px] text-blue-400 hover:underline font-semibold"
+                            className="flex items-center gap-1 text-[11px] text-[#FF7A1A] hover:underline font-semibold"
                           >
                             <ImageIcon className="w-3.5 h-3.5" />
                             <span>View Proof</span>
@@ -250,7 +250,7 @@ export default function AdminDeposits() {
                         <span
                           className={`font-heading font-extrabold text-[10px] px-2.5 py-0.5 rounded-full uppercase ${
                             d.status === 'PENDING'
-                              ? 'bg-amber-950 text-amber-400 border border-amber-500/40 animate-pulse'
+                              ? 'bg-[#FF7A1A]/15 text-[#FF7A1A] border border-[#FF7A1A]/40 animate-pulse'
                               : d.status === 'APPROVED'
                               ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
                               : 'bg-red-950 text-red-400 border border-red-500/40'
@@ -297,7 +297,7 @@ export default function AdminDeposits() {
       {/* Screenshot Preview Modal */}
       {selectedProof && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm animate-fade-in">
-          <div className="relative max-w-lg w-full bg-[#171C26] p-4 rounded-2xl border border-blue-800">
+          <div className="relative max-w-lg w-full bg-[#171C26] p-4 rounded-2xl border border-[#2A313E]">
             <button
               onClick={() => setSelectedProof(null)}
               className="absolute top-3 right-3 p-1 rounded-full bg-slate-800 text-slate-300 hover:text-white"
