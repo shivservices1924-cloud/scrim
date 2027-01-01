@@ -55,18 +55,18 @@ export default function DepositHistory() {
   };
 
   return (
-    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0b0e14] text-white">
+    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0E1117] text-white">
       <SEO
         title="Deposit History • RushX Esports"
         description="Check your UPI cash deposit request history and approval status."
         path="/wallet/deposit-history"
       />
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-[#0b0e14]/95 backdrop-blur-md border-b border-[#1f2738] px-4 py-3 flex items-center justify-between">
+      <div className="sticky top-0 z-40 bg-[#0E1117]/95 backdrop-blur-md border-b border-[#2A313E] px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/wallet')}
-            className="w-9 h-9 rounded-full bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] flex items-center justify-center text-slate-300 transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-slate-300 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -80,13 +80,13 @@ export default function DepositHistory() {
           className="p-2 text-slate-400 hover:text-white"
           title="Refresh"
         >
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#F5C400]' : ''}`} />
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#FF7A1A]' : ''}`} />
         </button>
       </div>
 
       <div className="p-4 space-y-4">
         {/* Quick Nav / Action */}
-        <div className="flex items-center justify-between bg-[#121620] p-3.5 rounded-2xl border border-[#1f2738]">
+        <div className="flex items-center justify-between bg-[#171C26] p-3.5 rounded-2xl border border-[#2A313E]">
           <div>
             <p className="text-xs text-slate-400">Total Deposits</p>
             <p className="font-heading font-extrabold text-white text-lg">
@@ -95,7 +95,7 @@ export default function DepositHistory() {
           </div>
           <button
             onClick={() => navigate('/deposit')}
-            className="bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-all"
+            className="bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition-all"
           >
             <ArrowUpRight className="w-4 h-4" />
             <span>Add More Cash</span>
@@ -108,7 +108,7 @@ export default function DepositHistory() {
             Loading deposit history...
           </div>
         ) : deposits.length === 0 ? (
-          <div className="py-12 text-center bg-[#121620] rounded-2xl border border-[#1f2738] p-6 space-y-3">
+          <div className="py-12 text-center bg-[#171C26] rounded-2xl border border-[#2A313E] p-6 space-y-3">
             <Clock className="w-8 h-8 text-slate-500 mx-auto" />
             <p className="text-sm font-semibold text-slate-300">No deposit records yet</p>
             <p className="text-xs text-slate-400">
@@ -116,7 +116,7 @@ export default function DepositHistory() {
             </p>
             <button
               onClick={() => navigate('/deposit')}
-              className="mt-2 bg-[#F5C400] hover:bg-[#FFD000] text-black text-xs font-bold px-4 py-2 rounded-xl"
+              className="mt-2 bg-[#FF7A1A] hover:bg-[#FF8F38] text-black text-xs font-bold px-4 py-2 rounded-xl"
             >
               Deposit Funds Now
             </button>
@@ -131,13 +131,13 @@ export default function DepositHistory() {
               return (
                 <div
                   key={d.id}
-                  className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-3 shadow-md hover:border-[#F5C400]/40 transition-colors"
+                  className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-3 shadow-md hover:border-[#FF7A1A]/40 transition-colors"
                 >
                   {/* Top: Amount & Status Badge */}
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[11px] text-slate-400 block font-semibold uppercase">Amount</span>
-                      <span className="font-heading font-black text-2xl text-[#F5C400]">
+                      <span className="font-heading font-black text-2xl text-[#FF7A1A]">
                         ₹{d.amount}
                       </span>
                     </div>
@@ -165,7 +165,7 @@ export default function DepositHistory() {
                   </div>
 
                   {/* UTR Details */}
-                  <div className="bg-[#0b0e14] p-2.5 rounded-xl border border-[#1f2738] flex items-center justify-between text-xs">
+                  <div className="bg-[#0E1117] p-2.5 rounded-xl border border-[#2A313E] flex items-center justify-between text-xs">
                     <div>
                       <span className="text-[10px] text-slate-400 uppercase font-semibold block">
                         UTR / Transaction ID
@@ -190,7 +190,7 @@ export default function DepositHistory() {
                   </div>
 
                   {/* Timestamps & Notes */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-[#1f2738] gap-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-[#2A313E] gap-1">
                     <span>Submitted: {new Date(d.createdAt).toLocaleString()}</span>
                     {d.approvedAt && (
                       <span className="text-emerald-400 font-semibold">

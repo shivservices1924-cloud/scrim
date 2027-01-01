@@ -4,9 +4,9 @@
 
 @layer base {
   body {
-    background-color: #0b0e14;
+    background-color: #0E1117;
     color: #ffffff;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 }
@@ -17,14 +17,23 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0e14;
+  background: #0E1117;
 }
 ::-webkit-scrollbar-thumb {
-  background: #F5C400;
+  background: #FF7A1A;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffd214;
+  background: #FF923F;
+}
+
+/* Hide scrollbars for horizontal chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Ticker Animation */
@@ -41,16 +50,79 @@
   animation-play-state: paused;
 }
 
-/* Pulsing Badge Glow */
+/* PDF Striped Tournament Banners */
+.rx-stripe-orange {
+  background: repeating-linear-gradient(
+    -60deg,
+    #FF941A,
+    #FF941A 14px,
+    #FFA938 14px,
+    #FFA938 28px
+  );
+}
+.rx-stripe-blue {
+  background: repeating-linear-gradient(
+    -60deg,
+    #9DB2FA,
+    #9DB2FA 14px,
+    #B4C6FF 14px,
+    #B4C6FF 28px
+  );
+}
+.rx-stripe-green {
+  background: repeating-linear-gradient(
+    -60deg,
+    #66E887,
+    #66E887 14px,
+    #88F4A2 14px,
+    #88F4A2 28px
+  );
+}
+.rx-stripe-amber {
+  background: repeating-linear-gradient(
+    -60deg,
+    #FBBF24,
+    #FBBF24 14px,
+    #FCD34D 14px,
+    #FCD34D 28px
+  );
+}
+
+/* PDF Button & Glow Helpers */
+.rx-btn-primary {
+  background-color: #FF7A1A;
+  color: #0E1117;
+  font-weight: 800;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+.rx-btn-primary:hover {
+  background-color: #FF8F38;
+}
+.rx-btn-outline {
+  background-color: transparent;
+  border: 1.5px solid #FF7A1A;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+.rx-btn-outline:hover {
+  background-color: rgba(255, 122, 26, 0.1);
+}
+
+.glow-orange {
+  box-shadow: 0 0 24px rgba(255, 122, 26, 0.35);
+}
 .glow-purple {
-  box-shadow: 0 0 25px rgba(245, 196, 0, 0.45);
+  box-shadow: 0 0 24px rgba(255, 122, 26, 0.35);
 }
 .glow-blue {
-  box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
 }
 .glow-gold {
-  box-shadow: 0 0 20px rgba(234, 179, 8, 0.35);
+  box-shadow: 0 0 20px rgba(255, 122, 26, 0.35);
 }
 .glow-green {
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
 }

@@ -226,11 +226,11 @@ export default function AdminSettings() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-[#0b0314] border border-purple-900/60 rounded-2xl p-6 shadow-2xl space-y-7">
+      <form onSubmit={handleSubmit} className="bg-[#0b0314] border border-[#2A313E] rounded-2xl p-6 shadow-2xl space-y-7">
         
         {/* 1. UPI Payment & Official QR Code */}
         <div className="space-y-4">
-          <div className="border-b border-purple-900/40 pb-3">
+          <div className="border-b border-[#2A313E] pb-3">
             <h2 className="font-heading font-bold text-sm text-emerald-400 uppercase tracking-wider flex items-center gap-2">
               <QrCode className="w-4 h-4 text-emerald-400" />
               Official Receiving Payment QR & UPI ID
@@ -242,7 +242,7 @@ export default function AdminSettings() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             {/* Live QR Preview & File Upload */}
-            <div className="bg-[#120722] border border-purple-800/50 rounded-2xl p-4 flex flex-col items-center text-center space-y-3">
+            <div className="bg-[#120722] border border-[#2A313E]/50 rounded-2xl p-4 flex flex-col items-center text-center space-y-3">
               <span className="text-xs font-semibold text-slate-300">Live Deposit QR Code</span>
               <div className="w-40 h-40 bg-white p-2 rounded-xl shadow-lg border-2 border-emerald-400 flex items-center justify-center overflow-hidden">
                 <img
@@ -267,7 +267,7 @@ export default function AdminSettings() {
                 type="button"
                 disabled={uploadingQr}
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full py-2 px-3 rounded-xl bg-purple-700/40 hover:bg-purple-600/60 border border-purple-500/50 text-purple-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95"
+                className="w-full py-2 px-3 rounded-xl bg-[#FF7A1A]/10 hover:bg-[#FF7A1A]/20 border border-[#FF7A1A]/50 text-[#FF7A1A] text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95"
               >
                 <Upload className="w-3.5 h-3.5" />
                 <span>{uploadingQr ? 'Uploading QR...' : 'Upload New QR Image'}</span>
@@ -286,7 +286,7 @@ export default function AdminSettings() {
                   value={settings.upiId || ''}
                   onChange={(e) => setSettings({ ...settings, upiId: e.target.value })}
                   placeholder="e.g. rushx.esports@upi"
-                  className="w-full bg-[#160a2b] border border-purple-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-emerald-300 font-mono font-bold focus:outline-none"
+                  className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-emerald-300 font-mono font-bold focus:outline-none"
                 />
                 <span className="text-[10px] text-slate-400 mt-1 block">
                   Shown to players during wallet deposit.
@@ -303,7 +303,7 @@ export default function AdminSettings() {
                   value={settings.upiName || ''}
                   onChange={(e) => setSettings({ ...settings, upiName: e.target.value })}
                   placeholder="e.g. RushX Esports Official"
-                  className="w-full bg-[#160a2b] border border-purple-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
+                  className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export default function AdminSettings() {
                   value={settings.upiQrImage || ''}
                   onChange={(e) => setSettings({ ...settings, upiQrImage: e.target.value })}
                   placeholder="e.g. /phonepe-qr.jpg or https://..."
-                  className="w-full bg-[#160a2b] border border-purple-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-300 font-mono focus:outline-none"
+                  className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-300 font-mono focus:outline-none"
                 />
               </div>
             </div>
@@ -324,8 +324,8 @@ export default function AdminSettings() {
         </div>
 
         {/* 2. Social Media & Community Channels (Instagram, YouTube, Discord, Telegram) */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
-          <div className="border-b border-purple-900/40 pb-2">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
+          <div className="border-b border-[#2A313E] pb-2">
             <h2 className="font-heading font-bold text-sm text-pink-400 uppercase tracking-wider flex items-center gap-2">
               <Instagram className="w-4 h-4 text-pink-400" />
               Social Media & Gaming Community Links
@@ -347,7 +347,7 @@ export default function AdminSettings() {
                 value={settings.instagramUrl || ''}
                 onChange={(e) => setSettings({ ...settings, instagramUrl: e.target.value })}
                 placeholder="https://www.instagram.com/rushx_scrim/"
-                className="w-full bg-[#160a2b] border border-purple-800 focus:border-pink-500 rounded-xl px-3 py-2 text-xs text-pink-300 font-mono focus:outline-none"
+                className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-pink-500 rounded-xl px-3 py-2 text-xs text-pink-300 font-mono focus:outline-none"
               />
             </div>
 
@@ -362,7 +362,7 @@ export default function AdminSettings() {
                 value={settings.youtubeUrl || ''}
                 onChange={(e) => setSettings({ ...settings, youtubeUrl: e.target.value })}
                 placeholder="https://www.youtube.com/channel/UClkDEDgopkyb1pfZKCPSXAQ"
-                className="w-full bg-[#160a2b] border border-purple-800 focus:border-red-500 rounded-xl px-3 py-2 text-xs text-red-300 font-mono focus:outline-none"
+                className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-red-500 rounded-xl px-3 py-2 text-xs text-red-300 font-mono focus:outline-none"
               />
             </div>
 
@@ -377,7 +377,7 @@ export default function AdminSettings() {
                 value={settings.discordUrl || ''}
                 onChange={(e) => setSettings({ ...settings, discordUrl: e.target.value })}
                 placeholder="https://discord.gg/rushx"
-                className="w-full bg-[#160a2b] border border-purple-800 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-indigo-300 font-mono focus:outline-none"
+                className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-indigo-300 font-mono focus:outline-none"
               />
             </div>
 
@@ -392,15 +392,15 @@ export default function AdminSettings() {
                 value={settings.telegramUrl || ''}
                 onChange={(e) => setSettings({ ...settings, telegramUrl: e.target.value })}
                 placeholder="https://t.me/RushXSupport or @RushXSupport"
-                className="w-full bg-[#160a2b] border border-purple-800 focus:border-cyan-500 rounded-xl px-3 py-2 text-xs text-cyan-300 font-mono focus:outline-none"
+                className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-cyan-500 rounded-xl px-3 py-2 text-xs text-cyan-300 font-mono focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* 3. Support Contacts (WhatsApp Helpdesk & Email) */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
-          <div className="border-b border-purple-900/40 pb-2">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
+          <div className="border-b border-[#2A313E] pb-2">
             <h2 className="font-heading font-bold text-sm text-cyan-400 uppercase tracking-wider flex items-center gap-2">
               <MessageCircle className="w-4 h-4 text-cyan-400" />
               Customer Support & Helpdesk Contacts
@@ -417,7 +417,7 @@ export default function AdminSettings() {
                 value={settings.supportWhatsapp || ''}
                 onChange={(e) => setSettings({ ...settings, supportWhatsapp: e.target.value })}
                 placeholder="+91 7079789108"
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
               />
               <span className="text-[10px] text-slate-400 mt-0.5 block">Configured: 7079789108</span>
             </div>
@@ -431,7 +431,7 @@ export default function AdminSettings() {
                 value={settings.supportEmail || ''}
                 onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
                 placeholder="rushxsupportteam@gmail.com"
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
               />
               <span className="text-[10px] text-slate-400 mt-0.5 block">rushxsupportteam@gmail.com</span>
             </div>
@@ -445,14 +445,14 @@ export default function AdminSettings() {
                 value={settings.whatsappChannelUrl || ''}
                 onChange={(e) => setSettings({ ...settings, whatsappChannelUrl: e.target.value })}
                 placeholder="https://whatsapp.com/channel/..."
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
               />
             </div>
           </div>
         </div>
 
         {/* 4. Deposit & Withdrawal Single-Transaction Limits */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <h2 className="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider">
             Deposit & Withdrawal Rules & Single-Transaction Limits
           </h2>
@@ -468,7 +468,7 @@ export default function AdminSettings() {
                 required
                 value={settings.minDeposit}
                 onChange={(e) => setSettings({ ...settings, minDeposit: Number(e.target.value) })}
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-sm text-white"
               />
               <span className="text-[10px] text-emerald-400 font-semibold">Min: ₹50</span>
             </div>
@@ -484,7 +484,7 @@ export default function AdminSettings() {
                 required
                 value={settings.maxDeposit || 500}
                 onChange={(e) => setSettings({ ...settings, maxDeposit: Number(e.target.value) })}
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-sm text-amber-300 font-bold"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-sm text-amber-300 font-bold"
               />
               <span className="text-[10px] text-amber-400 font-semibold">Strict Max: ₹500</span>
             </div>
@@ -499,7 +499,7 @@ export default function AdminSettings() {
                 required
                 value={settings.minWithdrawal}
                 onChange={(e) => setSettings({ ...settings, minWithdrawal: Number(e.target.value) })}
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-sm text-white"
               />
               <span className="text-[10px] text-red-400 font-semibold">Min: ₹100</span>
             </div>
@@ -515,7 +515,7 @@ export default function AdminSettings() {
                 required
                 value={settings.maxWithdrawal || 1000}
                 onChange={(e) => setSettings({ ...settings, maxWithdrawal: Number(e.target.value) })}
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-sm text-amber-300 font-bold"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-sm text-amber-300 font-bold"
               />
               <span className="text-[10px] text-amber-400 font-semibold">Strict Max: ₹1,000</span>
             </div>
@@ -523,7 +523,7 @@ export default function AdminSettings() {
         </div>
 
         {/* 5. Leaderboard Visibility */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
@@ -549,7 +549,7 @@ export default function AdminSettings() {
         </div>
 
         {/* 6. Marquee Ticker & Notice Rules */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <h2 className="font-heading font-bold text-sm text-purple-400 uppercase tracking-wider">
             Live Marquee Announcement Ticker
           </h2>
@@ -558,13 +558,13 @@ export default function AdminSettings() {
               rows="3"
               value={settings.tickerAnnouncement || ''}
               onChange={(e) => setSettings({ ...settings, tickerAnnouncement: e.target.value })}
-              className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             ></textarea>
           </div>
         </div>
 
         {/* 7. App Version & Force Update Gate */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-heading font-bold text-sm text-cyan-400 uppercase tracking-wider flex items-center gap-2">
               <Smartphone className="w-4 h-4 text-cyan-400" />
@@ -577,7 +577,7 @@ export default function AdminSettings() {
                 onChange={(e) => setSettings({ ...settings, forceUpdateEnabled: e.target.checked })}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+              <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FF7A1A]"></div>
             </label>
           </div>
 
@@ -590,7 +590,7 @@ export default function AdminSettings() {
                 type="text"
                 value={settings.appVersion || '1.0.0'}
                 onChange={(e) => setSettings({ ...settings, appVersion: e.target.value })}
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white font-mono"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white font-mono"
               />
             </div>
 
@@ -602,14 +602,14 @@ export default function AdminSettings() {
                 type="text"
                 value={settings.minRequiredVersion || '1.0.0'}
                 onChange={(e) => setSettings({ ...settings, minRequiredVersion: e.target.value })}
-                className="w-full bg-[#160a2b] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white font-mono"
+                className="w-full bg-[#160a2b] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white font-mono"
               />
             </div>
           </div>
         </div>
 
         {/* 8. Master Security Recovery Key */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4">
           <h2 className="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider flex items-center gap-2">
             <Key className="w-4 h-4 text-amber-400" />
             Master Security Recovery Key
@@ -621,13 +621,13 @@ export default function AdminSettings() {
               placeholder="Enter new Master Recovery Key (or leave blank to keep current)"
               value={settings.adminRecoveryKey || ''}
               onChange={(e) => setSettings({ ...settings, adminRecoveryKey: e.target.value })}
-              className="w-full bg-[#160a2b] border border-purple-800 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-amber-300 focus:outline-none font-mono"
+              className="w-full bg-[#160a2b] border border-[#2A313E] focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-amber-300 focus:outline-none font-mono"
             />
           </div>
         </div>
 
         {/* 9. Dedicated Change Admin Password Section */}
-        <div className="pt-4 border-t border-purple-900/40 space-y-4 bg-[#140626] p-4 rounded-xl border border-purple-800/60">
+        <div className="pt-4 border-t border-[#2A313E] space-y-4 bg-[#140626] p-4 rounded-xl border border-[#2A313E]/60">
           <div className="flex items-center justify-between">
             <h2 className="font-heading font-bold text-sm text-emerald-400 uppercase tracking-wider flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-emerald-400" />
@@ -653,21 +653,22 @@ export default function AdminSettings() {
               <label className="block text-[11px] text-slate-400 mb-1">New Admin ID / Username (Optional)</label>
               <input
                 type="text"
-                placeholder="e.g. admin or new_id"
+                placeholder="e.g. new_admin_id"
                 value={passForm.newUsername}
                 onChange={(e) => setPassForm({ ...passForm, newUsername: e.target.value })}
-                className="w-full bg-[#0d021c] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] text-slate-400 mb-1">Current Password (optional)</label>
+              <label className="block text-[11px] text-slate-400 mb-1">Current Password *</label>
               <input
                 type="password"
-                placeholder="Current password"
+                required
+                placeholder="Required to save changes"
                 value={passForm.currentPassword}
                 onChange={(e) => setPassForm({ ...passForm, currentPassword: e.target.value })}
-                className="w-full bg-[#0d021c] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
               />
             </div>
 
@@ -675,10 +676,10 @@ export default function AdminSettings() {
               <label className="block text-[11px] text-slate-400 mb-1">New Admin Password</label>
               <input
                 type="password"
-                placeholder="Min 6 characters"
+                placeholder="Min 8 characters"
                 value={passForm.newPassword}
                 onChange={(e) => setPassForm({ ...passForm, newPassword: e.target.value })}
-                className="w-full bg-[#0d021c] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
               />
             </div>
 
@@ -689,7 +690,7 @@ export default function AdminSettings() {
                 placeholder="Confirm password"
                 value={passForm.confirmPassword}
                 onChange={(e) => setPassForm({ ...passForm, confirmPassword: e.target.value })}
-                className="w-full bg-[#0d021c] border border-purple-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
               />
             </div>
           </div>
@@ -697,17 +698,17 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={handlePasswordChange}
-            disabled={passSaving || (!passForm.newPassword && !passForm.newUsername)}
-            className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-heading font-bold text-xs tracking-wide shadow-md transition-all disabled:opacity-50"
+            disabled={passSaving || (!passForm.newPassword && !passForm.newUsername) || !passForm.currentPassword}
+            className="py-2.5 px-5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-xs tracking-wide transition-all disabled:opacity-50"
           >
-            {passSaving ? 'Updating Credentials...' : 'Update Admin Credentials Now'}
+            {passSaving ? 'Updating Credentials...' : 'Update Admin Credentials'}
           </button>
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-heading font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl shadow-purple-600/30 transition-all active:scale-[0.98]"
+          className="w-full py-3.5 px-6 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
         >
           <Save className="w-4 h-4" />
           <span>{saving ? 'Saving Platform Settings...' : 'Save All Settings & Sync Now'}</span>

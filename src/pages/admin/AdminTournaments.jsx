@@ -178,42 +178,6 @@ export default function AdminTournaments() {
         });
         break;
 
-      case 'LW_HEADSHOT_SOLO_50':
-        setForm({
-          title: 'LONE WOLF HEADSHOT 1V1 🐺 [ONLY HEADSHOT]',
-          gameType: 'CS',
-          matchType: 'SOLO',
-          category: 'LW_HEADSHOT',
-          map: 'BERMUDA',
-          matchTime: 'Today at 07:30 PM',
-          entryFee: 50,
-          perKill: 0,
-          prizePool: 80,
-          winPrize: 80,
-          totalSpots: 2,
-          rules: 'LONE WOLF HEADSHOT 1V1! MAP: BERMUDA. ONLY HEADSHOT DAMAGE ALLOWED. WINNER GETS ₹80.',
-          banner: '/poster-lone-wolf.svg'
-        });
-        break;
-
-      case 'LW_HEADSHOT_DUO_100':
-        setForm({
-          title: 'LONE WOLF HEADSHOT 2V2 💥 [WIN ₹360]',
-          gameType: 'CS',
-          matchType: 'DUO',
-          category: 'LW_HEADSHOT',
-          map: 'BERMUDA',
-          matchTime: 'Today at 08:30 PM',
-          entryFee: 100,
-          perKill: 0,
-          prizePool: 360,
-          winPrize: 360,
-          totalSpots: 4,
-          rules: 'LONE WOLF 2V2 HEADSHOT TOURNAMENT! ENTRY ₹100/PLAYER. WINNER TEAM GETS ₹360! SCREEN RECORDING MANDATORY.',
-          banner: '/poster-lone-wolf.svg'
-        });
-        break;
-
       default:
         break;
     }
@@ -312,13 +276,13 @@ export default function AdminTournaments() {
 
         <button
           onClick={() => {
-            applyPreset('BR_DUO_25');
+            applyPreset('BR_SOLO_25');
             setModalOpen(true);
           }}
-          className="bg-blue-600 hover:bg-blue-500 text-white font-heading font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-lg shadow-blue-600/30 shrink-0"
+          className="bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>+ Create New Match</span>
+          <span>Create new match</span>
         </button>
       </div>
 
@@ -341,8 +305,8 @@ export default function AdminTournaments() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 rounded-xl text-xs font-heading font-bold whitespace-nowrap transition-all ${
               activeTab === tab.id
-                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                : 'bg-[#10051e] text-slate-400 border border-purple-900/50 hover:text-white hover:border-purple-700'
+                ? 'bg-[#FF7A1A] text-[#0E1117] font-extrabold shadow-md shadow-[#FF7A1A]/20'
+                : 'bg-[#171C26] text-slate-400 border border-[#2A313E] hover:text-white hover:border-[#FF7A1A]/60'
             }`}
           >
             {tab.label}
@@ -351,8 +315,8 @@ export default function AdminTournaments() {
       </div>
 
       {/* Tournaments Table / Grid */}
-      <div className="bg-[#10051e] border border-purple-900/50 rounded-2xl overflow-hidden shadow-xl">
-        <div className="p-4 border-b border-purple-900/40 flex items-center justify-between">
+      <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl overflow-hidden shadow-xl">
+        <div className="p-4 border-b border-[#2A313E] flex items-center justify-between">
           <h2 className="font-heading font-bold text-sm text-white">
             {activeTab === 'ALL' ? 'All Matches' : activeTab} ({filteredTournaments.length}) • Map: BERMUDA
           </h2>
@@ -370,10 +334,10 @@ export default function AdminTournaments() {
             {filteredTournaments.map((t) => (
               <div
                 key={t.id}
-                className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#180930] transition-colors"
+                className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#1D2432] transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-16 h-16 rounded-xl bg-slate-900 overflow-hidden shrink-0 border border-purple-900/50">
+                  <div className="w-16 h-16 rounded-xl bg-slate-900 overflow-hidden shrink-0 border border-[#2A313E]">
                     <img src={getTournamentPoster(t)} alt={t.title} className="w-full h-full object-cover" />
                   </div>
 
@@ -438,7 +402,7 @@ export default function AdminTournaments() {
 
                   <button
                     onClick={() => navigate(`/control-room-777/tournaments/${t.id}`)}
-                    className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-heading font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow"
+                    className="bg-gradient-to-r from-[#FF7A1A] to-[#FF8F38] hover:from-blue-500 hover:to-indigo-500 text-white font-heading font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow"
                   >
                     <KeyRound className="w-3.5 h-3.5" />
                     <span>Manage Room & Kills</span>
@@ -461,7 +425,7 @@ export default function AdminTournaments() {
       {/* Notice Update Modal */}
       {noticeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#10051e] border border-amber-500/60 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+          <div className="bg-[#171C26] border border-amber-500/60 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setNoticeModal(null)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-800"
@@ -486,7 +450,7 @@ export default function AdminTournaments() {
                   value={noticeText}
                   onChange={(e) => setNoticeText(e.target.value)}
                   placeholder="e.g. Room ID will be shared in 5 minutes! Latecomers will not be waited for."
-                  className="w-full bg-[#070212] border border-purple-900 focus:border-amber-500 rounded-xl p-3 text-xs text-white focus:outline-none"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-amber-500 rounded-xl p-3 text-xs text-white focus:outline-none"
                 />
               </div>
 
@@ -514,7 +478,7 @@ export default function AdminTournaments() {
       {/* Create Tournament Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#10051e] border border-purple-800/80 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
             <button
               onClick={() => setModalOpen(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-800"
@@ -530,79 +494,61 @@ export default function AdminTournaments() {
             </p>
 
             {/* Quick Presets Buttons */}
-            <div className="bg-[#070212] p-3 rounded-xl border border-purple-900/50 mb-5 space-y-2">
+            <div className="bg-[#0E1117] p-3 rounded-xl border border-[#2A313E] mb-5 space-y-2">
               <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wide flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> 1-Click Required Presets (Bermuda):
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                {/* BR Presets */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                {/* BR Presets (Solo & Duo) */}
                 <button
                   type="button"
                   onClick={() => applyPreset('BR_SOLO_25')}
-                  className="p-2 rounded-lg bg-[#180930] hover:bg-[#250d4b] border border-purple-900 text-left"
+                  className="p-2.5 rounded-xl bg-[#171C26] hover:border-[#FF7A1A] border border-[#2A313E] text-left"
                 >
-                  <p className="font-bold text-purple-300">BR Solo ₹25</p>
-                  <p className="text-[10px] text-slate-400">₹20 / Kill</p>
+                  <p className="font-bold text-white">BR Solo ₹25</p>
+                  <p className="text-[10px] text-[#FF7A1A] font-semibold">₹18 / Kill</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset('BR_DUO_25')}
-                  className="p-2 rounded-lg bg-[#180930] hover:bg-[#250d4b] border border-purple-900 text-left"
+                  className="p-2.5 rounded-xl bg-[#171C26] hover:border-[#FF7A1A] border border-[#2A313E] text-left"
                 >
-                  <p className="font-bold text-purple-300">BR Duo ₹25</p>
-                  <p className="text-[10px] text-slate-400">₹20 / Kill</p>
+                  <p className="font-bold text-white">BR Duo ₹25</p>
+                  <p className="text-[10px] text-[#FF7A1A] font-semibold">₹18 / Kill</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset('BR_SOLO_50')}
-                  className="p-2 rounded-lg bg-[#180930] hover:bg-[#250d4b] border border-purple-900 text-left"
+                  className="p-2.5 rounded-xl bg-[#171C26] hover:border-[#FF7A1A] border border-[#2A313E] text-left"
                 >
-                  <p className="font-bold text-amber-300">BR Solo ₹50</p>
-                  <p className="text-[10px] text-slate-400">₹40 / Kill</p>
+                  <p className="font-bold text-white">BR Solo ₹50</p>
+                  <p className="text-[10px] text-[#FF7A1A] font-semibold">₹36 / Kill</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset('BR_DUO_50')}
-                  className="p-2 rounded-lg bg-[#180930] hover:bg-[#250d4b] border border-purple-900 text-left"
+                  className="p-2.5 rounded-xl bg-[#171C26] hover:border-[#FF7A1A] border border-[#2A313E] text-left"
                 >
-                  <p className="font-bold text-amber-300">BR Duo ₹50</p>
-                  <p className="text-[10px] text-slate-400">₹40 / Kill</p>
+                  <p className="font-bold text-white">BR Duo ₹50</p>
+                  <p className="text-[10px] text-[#FF7A1A] font-semibold">₹36 / Kill</p>
                 </button>
 
-                {/* CS Headshot Presets */}
+                {/* CS Presets (Solo & Duo) */}
                 <button
                   type="button"
                   onClick={() => applyPreset('CS_HEADSHOT_SOLO_50')}
-                  className="p-2 rounded-lg bg-[#2b0e14] hover:bg-[#3d131c] border border-red-900 text-left"
+                  className="p-2.5 rounded-xl bg-[#171C26] hover:border-[#FF7A1A] border border-[#2A313E] text-left"
                 >
-                  <p className="font-bold text-red-300">CS Headshot ₹50</p>
-                  <p className="text-[10px] text-emerald-400">Win ₹80</p>
+                  <p className="font-bold text-white">CS Solo ₹50</p>
+                  <p className="text-[10px] text-emerald-400 font-semibold">Win ₹80</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset('CS_HEADSHOT_DUO_100')}
-                  className="p-2 rounded-lg bg-[#2b0e14] hover:bg-[#3d131c] border border-red-900 text-left"
+                  className="p-2.5 rounded-xl bg-[#171C26] hover:border-[#FF7A1A] border border-[#2A313E] text-left"
                 >
-                  <p className="font-bold text-red-300">CS Headshot ₹100</p>
-                  <p className="text-[10px] text-emerald-400">Win ₹360</p>
-                </button>
-
-                {/* Lone Wolf Headshot Presets */}
-                <button
-                  type="button"
-                  onClick={() => applyPreset('LW_HEADSHOT_SOLO_50')}
-                  className="p-2 rounded-lg bg-[#200e36] hover:bg-[#2d134d] border border-purple-900 text-left"
-                >
-                  <p className="font-bold text-purple-300">LW Headshot ₹50</p>
-                  <p className="text-[10px] text-emerald-400">Win ₹80</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyPreset('LW_HEADSHOT_DUO_100')}
-                  className="p-2 rounded-lg bg-[#200e36] hover:bg-[#2d134d] border border-purple-900 text-left"
-                >
-                  <p className="font-bold text-purple-300">LW Headshot ₹100</p>
-                  <p className="text-[10px] text-emerald-400">Win ₹360</p>
+                  <p className="font-bold text-white">CS Duo ₹100</p>
+                  <p className="text-[10px] text-emerald-400 font-semibold">Win ₹360</p>
                 </button>
               </div>
             </div>
@@ -618,7 +564,7 @@ export default function AdminTournaments() {
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full bg-[#070212] border border-purple-900 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
                 />
               </div>
 
@@ -629,19 +575,16 @@ export default function AdminTournaments() {
                     value={form.category}
                     onChange={(e) => {
                       const newCat = e.target.value;
-                      let banner = form.banner;
-                      if (newCat === 'CS_HEADSHOT' || newCat === 'CS_1V1') banner = '/poster-cs.svg';
-                      else if (newCat === 'LW_HEADSHOT') banner = '/poster-lone-wolf.svg';
-                      else if (form.matchType === 'DUO') banner = '/poster-br-duo.svg';
-                      else banner = '/poster-br-solo.svg';
-                      setForm({ ...form, category: newCat, banner });
+                      const newGame = newCat === 'CS_HEADSHOT' ? 'CS' : 'BR';
+                      const banner = newGame === 'CS'
+                        ? '/poster-cs.svg'
+                        : (form.matchType === 'DUO' ? '/poster-br-duo.svg' : '/poster-br-solo.svg');
+                      setForm({ ...form, category: newCat, gameType: newGame, banner });
                     }}
-                    className="w-full bg-[#0b0e14] border border-[#1f2738] rounded-xl px-2.5 py-2 text-xs text-white"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-2.5 py-2 text-xs text-white"
                   >
-                    <option value="BR_FULL_MAP">BR Full Map</option>
-                    <option value="CS_HEADSHOT">CS Headshot</option>
-                    <option value="LW_HEADSHOT">Lone Wolf Headshot</option>
-                    <option value="CS_1V1">Clash Squad Normal</option>
+                    <option value="BR_FULL_MAP">BR (Bermuda)</option>
+                    <option value="CS_HEADSHOT">CS (Clash Squad)</option>
                   </select>
                 </div>
 
@@ -658,7 +601,7 @@ export default function AdminTournaments() {
                       else banner = '/poster-br-solo.svg';
                       setForm({ ...form, matchType: newMode, banner });
                     }}
-                    className="w-full bg-[#0b0e14] border border-[#1f2738] rounded-xl px-2.5 py-2 text-xs text-white"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-2.5 py-2 text-xs text-white"
                   >
                     <option value="SOLO">Solo (1 Player)</option>
                     <option value="DUO">Duo (2 Players)</option>
@@ -671,7 +614,7 @@ export default function AdminTournaments() {
                     type="text"
                     disabled
                     value="BERMUDA"
-                    className="w-full bg-[#0a0216] border border-purple-900/60 rounded-xl px-2.5 py-2 text-xs text-emerald-400 font-bold cursor-not-allowed"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-2.5 py-2 text-xs text-emerald-400 font-bold cursor-not-allowed"
                   />
                 </div>
 
@@ -682,7 +625,7 @@ export default function AdminTournaments() {
                     required
                     value={form.totalSpots}
                     onChange={(e) => setForm({ ...form, totalSpots: Number(e.target.value) })}
-                    className="w-full bg-[#070212] border border-purple-900 rounded-xl px-2.5 py-2 text-xs text-white"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-2.5 py-2 text-xs text-white"
                   />
                 </div>
               </div>
@@ -697,7 +640,7 @@ export default function AdminTournaments() {
                     required
                     value={form.entryFee}
                     onChange={(e) => setForm({ ...form, entryFee: Number(e.target.value) })}
-                    className="w-full bg-[#070212] border border-purple-900 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
                   />
                 </div>
 
@@ -709,7 +652,7 @@ export default function AdminTournaments() {
                     type="number"
                     value={form.perKill}
                     onChange={(e) => setForm({ ...form, perKill: Number(e.target.value) })}
-                    className="w-full bg-[#070212] border border-purple-900 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
                   />
                 </div>
 
@@ -721,7 +664,7 @@ export default function AdminTournaments() {
                     type="number"
                     value={form.winPrize}
                     onChange={(e) => setForm({ ...form, winPrize: Number(e.target.value) })}
-                    className="w-full bg-[#070212] border border-purple-900 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
                   />
                 </div>
               </div>
@@ -747,7 +690,7 @@ export default function AdminTournaments() {
                       });
                     }
                   }}
-                  className="w-full bg-[#070212] border border-purple-900 rounded-xl px-3 py-2 text-xs text-white mb-2"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white mb-2"
                 />
 
                 <label className="block text-[11px] font-semibold text-slate-400 mb-1">
@@ -759,7 +702,7 @@ export default function AdminTournaments() {
                   value={form.matchTime}
                   onChange={(e) => setForm({ ...form, matchTime: e.target.value })}
                   placeholder="e.g. Today at 04:00 PM"
-                  className="w-full bg-[#070212] border border-purple-900 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">
                   Note: Match time nikalte hi ye event players ke lobby se automatically hide ho jayega.
@@ -774,13 +717,13 @@ export default function AdminTournaments() {
                   rows="2"
                   value={form.rules}
                   onChange={(e) => setForm({ ...form, rules: e.target.value })}
-                  className="w-full bg-[#070212] border border-purple-900 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-heading font-extrabold text-base tracking-wider shadow-lg active:scale-[0.98] transition-all"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#FF7A1A] to-[#FF8F38] text-white font-heading font-extrabold text-base tracking-wider shadow-lg active:scale-[0.98] transition-all"
               >
                 Publish Bermuda Tournament
               </button>

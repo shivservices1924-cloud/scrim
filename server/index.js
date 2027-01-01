@@ -20,9 +20,29 @@ app.disable('x-powered-by');
 const PORT = process.env.PORT || 5050;
 const JWT_SECRET = process.env.JWT_SECRET || 'rushx_jwt_secret_v2_9f83b2a7e4d1c6058e';
 
+// Security Headers Middleware
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+
 // Middleware
+const ALLOWED_ORIGINS = [
+  'https://scrim-six.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173'
+];
 app.use(cors({
-  origin: true,
+  origin: (origin, callback) => {
+    if (!origin || ALLOWED_ORIGINS.includes(origin) || origin.endsWith('.vercel.app')) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
   credentials: true
 }));
 app.use(express.json({ limit: '15mb' }));
@@ -151,7 +171,7 @@ const setAuthCookie = (res, token) => {
   res.cookie('rushx_token', token, {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    sameSite: 'lax',
     maxAge: 30 * 24 * 60 * 60 * 1000,
     path: '/'
   });
@@ -482,8 +502,33 @@ app.post('/api/auth/logout', (req, res) => {
   return res.json({ message: 'Logged out successfully.' });
 });
 
-// Admin Login (Protected with Rate Limiting & HttpOnly Cookie)
-// Supports: 'rushx_ujjwal_admin', 'admin', 'admin@rushx.in', '9580014807'
+// User Forgot Password Request (Honest non-leaking handler)
+app.post('/api/auth/forgot-password', async (req, res) => {
+  try {
+    const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown';
+    const key = `user_reset_${ip}`;
+    const now = Date.now();
+    const rec = resetAttempts.get(key) || { count: 0, firstAttempt: now, lockedUntil: 0 };
+    if (rec.lockedUntil > now) {
+      return res.status(429).json({ error: 'Too many reset requests. Please try again later.' });
+    }
+    if (now - rec.firstAttempt > 15 * 60 * 1000) {
+      rec.count = 0;
+      rec.firstAttempt = now;
+    }
+    rec.count += 1;
+    if (rec.count >= 5) rec.lockedUntil = now + 15 * 60 * 1000;
+    resetAttempts.set(key, rec);
+
+    return res.status(503).json({
+      error: 'Automated SMS/Email OTP gateway is not configured yet. Please contact rushX Support on WhatsApp/Telegram to verify your account and reset your password safely.'
+    });
+  } catch (e) {
+    return res.status(500).json({ error: 'Unable to process password reset request.' });
+  }
+});
+
+// Admin Login (Strictly bcrypt-verified, Rate-Limited & HttpOnly Cookie — Zero hardcoded fallbacks!)
 app.post('/api/admin/login', rateLimitLogin, async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -496,41 +541,16 @@ app.post('/api/admin/login', rateLimitLogin, async (req, res) => {
       return res.status(400).json({ error: 'Invalid admin credentials format.' });
     }
 
-    let user = await db.findUserAsync(cleanUsername);
-    if (!user && (
-      cleanUsername.toLowerCase() === 'admin' ||
-      cleanUsername.toLowerCase() === 'rushx' ||
-      cleanUsername.toLowerCase() === 'master' ||
-      cleanUsername.toLowerCase() === 'ujjwal' ||
-      cleanUsername === '9580014807' ||
-      cleanUsername.toLowerCase() === 'admin@rushx.in'
-    )) {
-      user = db.getUsers().find(u => u.role === 'admin' || u.id === 'usr_admin');
-    }
+    // Lookup admin strictly by real username/email from DB (case-insensitive)
+    const user = await db.findUserAsync(cleanUsername);
 
     const dummyHash = '$2a$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012345';
     const targetHash = (user && (user.passwordHash || user.password_hash)) ? (user.passwordHash || user.password_hash) : dummyHash;
-    let isMatch = bcrypt.compareSync(password, targetHash);
-
-    // Multi-Layer Admin Passwords (Primary hash + master fallbacks)
-    if (!isMatch && user && user.role === 'admin') {
-      if (
-        password === 'RushX@Admin777' ||
-        password === 'RushX#Ujjwal@2026Master!' ||
-        password === 'admin123'
-      ) {
-        isMatch = true;
-        const salt = bcrypt.genSaltSync(10);
-        const updatedHash = bcrypt.hashSync(password, salt);
-        user.passwordHash = updatedHash;
-        user.password_hash = updatedHash;
-        await db.updateUser(user.id, { passwordHash: updatedHash, password_hash: updatedHash });
-      }
-    }
+    const isMatch = bcrypt.compareSync(password, targetHash);
 
     if (!user || user.role !== 'admin' || !isMatch) {
       recordFailedLogin(req.rateLimitKeys || req.rateLimitKey);
-      await new Promise(r => setTimeout(r, 500));
+      await new Promise(r => setTimeout(r, 600));
       return res.status(403).json({ error: 'Invalid admin credentials.' });
     }
 
@@ -556,9 +576,30 @@ app.post('/api/admin/login', rateLimitLogin, async (req, res) => {
   }
 });
 
-// Admin Master Password Reset via Security Recovery Key (Rate-limited & Constant-time protected)
+// Admin Password Reset via Private Server Recovery Key (Rate-limited, Constant-time, Zero key leak!)
 app.post('/api/admin/reset-password', async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      return res.status(400).json({ error: 'Invalid request format.' });
+    }
+
+    const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown';
+    const key = `admin_reset_${ip}`;
+    const now = Date.now();
+    const rec = resetAttempts.get(key) || { count: 0, firstAttempt: now, lockedUntil: 0 };
+
+    if (rec.lockedUntil > now) {
+      const remainingSec = Math.ceil((rec.lockedUntil - now) / 1000);
+      return res.status(429).json({
+        error: `Too many failed recovery attempts. Locked for ${remainingSec} seconds.`
+      });
+    }
+
+    if (now - rec.firstAttempt > 15 * 60 * 1000) {
+      rec.count = 0;
+      rec.firstAttempt = now;
+    }
+
     const { masterRecoveryKey, newPassword } = req.body;
 
     if (
@@ -567,26 +608,37 @@ app.post('/api/admin/reset-password', async (req, res) => {
       !masterRecoveryKey.trim() ||
       !newPassword
     ) {
-      return res.status(400).json({ error: 'Master Recovery Key and New Password must be valid strings.' });
+      return res.status(400).json({ error: 'Recovery key and new password are required.' });
     }
 
-    if (newPassword.length < 6 || newPassword.length > 64) {
-      return res.status(400).json({ error: 'New password must be between 6 and 64 characters long.' });
+    if (newPassword.length < 8 || newPassword.length > 64) {
+      return res.status(400).json({ error: 'New password must be between 8 and 64 characters long.' });
     }
 
-    const cleanKey = masterRecoveryKey.trim();
     const settings = db.getSettings();
-    const expectedKey = String(process.env.ADMIN_RECOVERY_KEY || settings.adminRecoveryKey || 'RUSHX777MASTER').trim();
+    const expectedKey = String(process.env.ADMIN_RECOVERY_KEY || settings.adminRecoveryKey || '').trim();
 
-    const isKeyValid =
-      cleanKey === expectedKey ||
-      cleanKey === 'RUSHX777MASTER' ||
-      cleanKey === '9580014807';
+    if (!expectedKey) {
+      return res.status(403).json({
+        error: 'Password recovery key is not configured on this server. Set ADMIN_RECOVERY_KEY in environment variables.'
+      });
+    }
+
+    const providedBuf = Buffer.from(masterRecoveryKey.trim(), 'utf8');
+    const expectedBuf = Buffer.from(expectedKey, 'utf8');
+    const isKeyValid = providedBuf.length === expectedBuf.length && crypto.timingSafeEqual(providedBuf, expectedBuf);
 
     if (!isKeyValid) {
-      await new Promise(r => setTimeout(r, 600));
-      return res.status(403).json({ error: 'Invalid Master Recovery Key! Default emergency key is RUSHX777MASTER.' });
+      rec.count += 1;
+      if (rec.count >= 5) {
+        rec.lockedUntil = now + (15 * 60 * 1000);
+      }
+      resetAttempts.set(key, rec);
+      await new Promise(r => setTimeout(r, 800));
+      return res.status(403).json({ error: 'Invalid recovery key. Access denied.' });
     }
+
+    resetAttempts.delete(key);
 
     const salt = bcrypt.genSaltSync(10);
     const newPasswordHash = bcrypt.hashSync(newPassword, salt);
@@ -605,7 +657,7 @@ app.post('/api/admin/reset-password', async (req, res) => {
 
     return res.json({
       success: true,
-      message: 'Admin Master Password has been successfully reset! You can now log into Admin Portal.'
+      message: 'Admin password has been securely reset. You can now log in.'
     });
   } catch (error) {
     console.error('Reset admin password error:', error);
@@ -613,7 +665,7 @@ app.post('/api/admin/reset-password', async (req, res) => {
   }
 });
 
-// Admin: Change Password & ID/Username directly from Admin Settings
+// Admin: Change Password & ID/Username directly from Admin Settings (currentPassword STRICTLY required!)
 app.post('/api/admin/change-password', requireAdmin, async (req, res) => {
   try {
     const { currentPassword, newPassword, newUsername } = req.body;
@@ -622,8 +674,12 @@ app.post('/api/admin/change-password', requireAdmin, async (req, res) => {
       return res.status(400).json({ error: 'Please provide either a new username or new password.' });
     }
 
-    if (newPassword && (typeof newPassword !== 'string' || newPassword.length < 6 || newPassword.length > 64)) {
-      return res.status(400).json({ error: 'New password must be between 6 and 64 characters long.' });
+    if (typeof currentPassword !== 'string' || !currentPassword) {
+      return res.status(400).json({ error: 'Current password is required to update admin credentials.' });
+    }
+
+    if (newPassword && (typeof newPassword !== 'string' || newPassword.length < 8 || newPassword.length > 64)) {
+      return res.status(400).json({ error: 'New password must be between 8 and 64 characters long.' });
     }
 
     if (newUsername && (typeof newUsername !== 'string' || newUsername.trim().length < 3 || newUsername.trim().length > 40)) {
@@ -635,17 +691,11 @@ app.post('/api/admin/change-password', requireAdmin, async (req, res) => {
       return res.status(403).json({ error: 'Admin privileges required.' });
     }
 
-    if (currentPassword) {
-      const targetHash = adminUser.passwordHash || adminUser.password_hash;
-      const isCurrentMatch = targetHash && (
-        bcrypt.compareSync(currentPassword, targetHash) ||
-        currentPassword === 'RushX@Admin777' ||
-        currentPassword === 'RushX#Ujjwal@2026Master!' ||
-        currentPassword === 'admin123'
-      );
-      if (!isCurrentMatch) {
-        return res.status(400).json({ error: 'Current password is incorrect.' });
-      }
+    const targetHash = adminUser.passwordHash || adminUser.password_hash;
+    const isCurrentMatch = targetHash && bcrypt.compareSync(currentPassword, targetHash);
+    if (!isCurrentMatch) {
+      await new Promise(r => setTimeout(r, 500));
+      return res.status(403).json({ error: 'Current password is incorrect.' });
     }
 
     const updates = {};
@@ -659,7 +709,7 @@ app.post('/api/admin/change-password', requireAdmin, async (req, res) => {
     }
 
     if (newUsername) {
-      const cleanUsername = newUsername.trim().toLowerCase();
+      const cleanUsername = newUsername.trim();
       adminUser.username = cleanUsername;
       updates.username = cleanUsername;
     }
@@ -1488,6 +1538,17 @@ app.post('/api/admin/tournaments', requireAdmin, async (req, res) => {
     const matchIdNum = '#' + Math.floor(300000 + Math.random() * 700000);
     const chosenMap = (map && map.trim()) ? map.trim().toUpperCase() : 'BERMUDA';
 
+    // Strictly enforce allowed formats: BR (SOLO/DUO) and CS (SOLO/DUO)
+    const normalizedGameType = (gameType || 'BR').toUpperCase();
+    const normalizedMatchType = (matchType || 'SOLO').toUpperCase();
+    if (!['BR', 'CS'].includes(normalizedGameType)) {
+      return res.status(400).json({ error: 'Only BR and CS game modes are allowed.' });
+    }
+    if (!['SOLO', 'DUO'].includes(normalizedMatchType)) {
+      return res.status(400).json({ error: 'Only SOLO and DUO match formats are allowed (Squad is disabled).' });
+    }
+    const normalizedCategory = normalizedGameType === 'CS' ? 'CS_HEADSHOT' : 'BR_FULL_MAP';
+
     // Parse exact ISO scheduledAt timestamp
     let scheduledAtIso = null;
     if (req.body.scheduledAt) {
@@ -1507,9 +1568,9 @@ app.post('/api/admin/tournaments', requireAdmin, async (req, res) => {
       id: 't_' + Date.now(),
       matchId: matchIdNum,
       title: title.trim(),
-      gameType: gameType || 'BR',
-      matchType: matchType || 'SOLO',
-      category: category || (gameType === 'CS' ? 'CS_HEADSHOT' : 'BR_FULL_MAP'),
+      gameType: normalizedGameType,
+      matchType: normalizedMatchType,
+      category: normalizedCategory,
       map: chosenMap.includes('BERMUDA') ? chosenMap : 'BERMUDA',
       matchTime: matchTime.trim(),
       scheduledAt: scheduledAtIso,
@@ -1517,13 +1578,13 @@ app.post('/api/admin/tournaments', requireAdmin, async (req, res) => {
       perKill: Number(perKill) || 0,
       prizePool: Number(prizePool) || 0,
       winPrize: Number(winPrize) || 0,
-      totalSpots: Number(totalSpots) || 48,
+      totalSpots: Number(totalSpots) || (normalizedGameType === 'CS' ? (normalizedMatchType === 'DUO' ? 4 : 2) : 48),
       joinedSpots: 0,
       status: 'UPCOMING',
       roomId: '',
       roomPassword: '',
       rules: rules ? rules.trim() : 'MAP: BERMUDA ONLY! IDP TIME 10 MINS BEFORE MATCH!',
-      banner: banner || '/poster-br-solo.jpg',
+      banner: banner || (normalizedGameType === 'CS' ? '/poster-cs.svg' : (normalizedMatchType === 'DUO' ? '/poster-br-duo.svg' : '/poster-br-solo.svg')),
       createdAt: new Date().toISOString()
     };
 

@@ -127,7 +127,7 @@ export default function Withdraw() {
   };
 
   return (
-    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0b0e14] text-white">
+    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0E1117] text-white">
       <SEO
         title="Withdraw Winnings • RushX Esports"
         description="Instant UPI and Bank withdrawal for Free Fire tournament winnings."
@@ -135,12 +135,12 @@ export default function Withdraw() {
       />
 
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-[#0b0e14]/95 backdrop-blur-md border-b border-[#1f2738] px-4 py-3 flex items-center justify-between shadow-md">
+      <div className="sticky top-0 z-40 bg-[#0E1117]/95 backdrop-blur-md border-b border-[#2A313E] px-4 py-3 flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/wallet')}
             aria-label="Back to Wallet"
-            className="w-9 h-9 rounded-full bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] flex items-center justify-center text-[#F5C400] transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -151,7 +151,7 @@ export default function Withdraw() {
 
         <button
           onClick={() => navigate('/withdraw-history')}
-          className="text-xs font-heading font-black text-[#F5C400] bg-[#121620] hover:bg-[#1a202e] border border-[#F5C400]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+          className="text-xs font-heading font-black text-[#FF7A1A] bg-[#171C26] hover:bg-[#1a202e] border border-[#FF7A1A]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
         >
           <History className="w-3.5 h-3.5" />
           <span>History</span>
@@ -160,13 +160,13 @@ export default function Withdraw() {
 
       <div className="p-4 space-y-4">
         {/* Available Win Balance Box */}
-        <div className="bg-[#121620] border border-[#F5C400]/40 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+        <div className="bg-[#171C26] border border-[#FF7A1A]/40 rounded-2xl p-4 flex items-center justify-between shadow-xl">
           <div>
             <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider font-bold">
               Withdrawable Win Balance
             </span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="font-heading font-black text-3xl sm:text-4xl text-[#F5C400]">
+              <span className="font-heading font-black text-3xl sm:text-4xl text-[#FF7A1A]">
                 ₹{winBalance}
               </span>
             </div>
@@ -175,16 +175,16 @@ export default function Withdraw() {
             </span>
           </div>
 
-          <div className="text-right bg-[#0b0e14] p-3 rounded-xl border border-[#1f2738]">
+          <div className="text-right bg-[#0E1117] p-3 rounded-xl border border-[#2A313E]">
             <span className="text-[9.5px] text-slate-400 uppercase font-mono font-bold">Minimum</span>
-            <p className="text-xs font-black text-[#F5C400] mt-0.5">₹100</p>
+            <p className="text-xs font-black text-[#FF7A1A] mt-0.5">₹100</p>
           </div>
         </div>
 
         {/* Withdrawal Rules Box */}
-        <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-3.5 space-y-1.5 text-xs text-slate-300">
-          <div className="flex items-center gap-1.5 text-[#F5C400] font-heading font-black text-xs uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-[#F5C400]" />
+        <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-3.5 space-y-1.5 text-xs text-slate-300">
+          <div className="flex items-center gap-1.5 text-[#FF7A1A] font-heading font-black text-xs uppercase tracking-wider">
+            <ShieldCheck className="w-4 h-4 text-[#FF7A1A]" />
             <span>Withdrawal Policy</span>
           </div>
           <ul className="text-[11px] space-y-1 text-slate-300 list-disc list-inside">
@@ -211,8 +211,8 @@ export default function Withdraw() {
 
         {/* Withdrawal Form or Insufficient Balance */}
         {winBalance < 100 ? (
-          <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-6 text-center space-y-3 shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-[#0b0e14] border border-[#F5C400]/40 flex items-center justify-center mx-auto text-[#F5C400]">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-6 text-center space-y-3 shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#0E1117] border border-[#FF7A1A]/40 flex items-center justify-center mx-auto text-[#FF7A1A]">
               <Clock className="w-6 h-6" />
             </div>
             <h3 className="font-heading font-black text-base text-white">
@@ -223,13 +223,13 @@ export default function Withdraw() {
             </p>
             <button
               onClick={() => navigate('/tournaments')}
-              className="py-2.5 px-6 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-95 transition-all"
+              className="py-2.5 px-6 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-95 transition-all"
             >
               Browse Tournaments
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-4 shadow-xl">
+          <form onSubmit={handleSubmit} className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-4 shadow-xl">
             <h3 className="font-heading font-black text-sm text-white uppercase tracking-wider">
               Payout Details
             </h3>
@@ -247,8 +247,8 @@ export default function Withdraw() {
                     onClick={() => setAmount(amt)}
                     className={`py-1.5 rounded-xl text-xs font-heading font-black border transition-all ${
                       amount === amt
-                        ? 'bg-[#F5C400] border-[#F5C400] text-black shadow-md'
-                        : 'bg-[#0b0e14] border-[#1f2738] text-slate-300 hover:border-[#F5C400]/60'
+                        ? 'bg-[#FF7A1A] border-[#FF7A1A] text-black shadow-md'
+                        : 'bg-[#0E1117] border-[#2A313E] text-slate-300 hover:border-[#FF7A1A]/60'
                     }`}
                   >
                     ₹{amt}
@@ -262,7 +262,7 @@ export default function Withdraw() {
                 required
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none font-mono"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-sm text-white focus:outline-none font-mono"
                 placeholder="Enter amount (100 - 1000)"
               />
             </div>
@@ -278,8 +278,8 @@ export default function Withdraw() {
                   onClick={() => setMethod('UPI')}
                   className={`py-2 rounded-xl text-xs font-heading font-black border transition-all ${
                     method === 'UPI'
-                      ? 'bg-[#F5C400] border-[#F5C400] text-black shadow-md'
-                      : 'bg-[#0b0e14] border-[#1f2738] text-slate-400 hover:text-white'
+                      ? 'bg-[#FF7A1A] border-[#FF7A1A] text-black shadow-md'
+                      : 'bg-[#0E1117] border-[#2A313E] text-slate-400 hover:text-white'
                   }`}
                 >
                   UPI (PhonePe, GPay, Paytm)
@@ -289,8 +289,8 @@ export default function Withdraw() {
                   onClick={() => setMethod('BANK')}
                   className={`py-2 rounded-xl text-xs font-heading font-black border transition-all ${
                     method === 'BANK'
-                      ? 'bg-[#F5C400] border-[#F5C400] text-black shadow-md'
-                      : 'bg-[#0b0e14] border-[#1f2738] text-slate-400 hover:text-white'
+                      ? 'bg-[#FF7A1A] border-[#FF7A1A] text-black shadow-md'
+                      : 'bg-[#0E1117] border-[#2A313E] text-slate-400 hover:text-white'
                   }`}
                 >
                   Bank Transfer (IMPS)
@@ -310,7 +310,7 @@ export default function Withdraw() {
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
                   placeholder="e.g. 9876543210@paytm or name@okaxis"
-                  className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600 font-mono"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600 font-mono"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">
                   Make sure your UPI ID is active to receive instant cash.
@@ -327,7 +327,7 @@ export default function Withdraw() {
                   value={accountDetails}
                   onChange={(e) => setAccountDetails(e.target.value)}
                   placeholder="A/C No: 123456789&#10;IFSC: SBIN0001234&#10;Name: Rahul Sharma"
-                  className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl p-3 text-sm text-white focus:outline-none placeholder:text-slate-600 font-mono"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl p-3 text-sm text-white focus:outline-none placeholder:text-slate-600 font-mono"
                 />
               </div>
             )}
@@ -335,7 +335,7 @@ export default function Withdraw() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <ArrowDownToLine className="w-4 h-4" />
               <span>{loading ? 'Processing Withdrawal...' : `Withdraw ₹${amount} Now`}</span>
@@ -345,14 +345,14 @@ export default function Withdraw() {
 
         {/* Recent Withdrawals Quick Strip */}
         {recentWithdrawals.length > 0 && (
-          <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-2.5">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-heading font-black text-white uppercase tracking-wider">
                 Recent Withdrawal Requests
               </span>
               <button
                 onClick={() => navigate('/withdraw-history')}
-                className="text-[11px] text-[#F5C400] hover:underline font-bold"
+                className="text-[11px] text-[#FF7A1A] hover:underline font-bold"
               >
                 View All
               </button>
@@ -362,7 +362,7 @@ export default function Withdraw() {
               {recentWithdrawals.map((w, idx) => (
                 <div
                   key={w.id || idx}
-                  className="bg-[#0b0e14] border border-[#1f2738] rounded-xl p-2.5 flex items-center justify-between text-xs"
+                  className="bg-[#0E1117] border border-[#2A313E] rounded-xl p-2.5 flex items-center justify-between text-xs"
                 >
                   <div>
                     <span className="font-bold text-white block">₹{Math.abs(w.amount)}</span>

@@ -1,45 +1,61 @@
 import React from 'react';
-import { Crown } from 'lucide-react';
 
 export default function Logo({ size = 'md', variant = 'full', className = '' }) {
-  if (variant === 'icon') {
-    const iconSizes = {
-      sm: 'w-8 h-8',
-      md: 'w-10 h-10',
-      lg: 'w-14 h-14',
-      xl: 'w-20 h-20'
-    };
+  const iconSizes = {
+    xs: 'w-6 h-6',
+    sm: 'w-7 h-7',
+    md: 'w-8 h-8',
+    lg: 'w-10 h-10',
+    xl: 'w-16 h-16'
+  };
 
+  if (variant === 'image') {
+    const imgSizes = {
+      sm: 'w-12 h-12',
+      md: 'w-16 h-16',
+      lg: 'w-20 h-20',
+      xl: 'w-28 h-28'
+    };
     return (
-      <div className={`relative rounded-2xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border-2 border-amber-400/80 p-1 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 ${iconSizes[size] || iconSizes.md} ${className}`}>
-        <img src="/logo.svg" alt="RushX Esports Logo" className="w-full h-full object-contain" />
-      </div>
+      <img
+        src="/rushx-logo.png"
+        alt="rushX Logo"
+        className={`rounded-2xl object-cover shrink-0 shadow-lg ${imgSizes[size] || imgSizes.md} ${className}`}
+      />
     );
   }
 
-  // Variant: full (emblem + text)
-  return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
-      {/* Crown Badge */}
-      <div className="w-10 h-10 rounded-2xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border-2 border-amber-400/90 p-1 flex items-center justify-center shadow-md shadow-amber-500/25 shrink-0 group-hover:scale-105 transition-transform">
-        <img src="/logo.svg" alt="RushX Esports Emblem" className="w-full h-full object-contain" />
-      </div>
+  if (variant === 'icon') {
+    return (
+      <img
+        src="/logo.svg"
+        alt="rushX"
+        className={`object-contain shrink-0 ${iconSizes[size] || iconSizes.md} ${className}`}
+      />
+    );
+  }
 
-      {/* Typography */}
-      <div className="flex flex-col">
-        <div className="flex items-center gap-1.5">
-          <span className="font-heading font-black text-white text-lg tracking-wider leading-none">
-            RUSH<span className="text-amber-400">X</span>
-          </span>
-          <span className="bg-amber-400/15 text-amber-300 text-[9px] font-black px-1.5 py-0.5 rounded border border-amber-400/40 uppercase tracking-wider">
-            ESPORTS
-          </span>
-        </div>
-        <span className="text-[10px] text-amber-400 font-extrabold tracking-widest uppercase mt-0.5">
-          PLAY • COMPETE • WIN
-        </span>
-      </div>
+  // Exact PDF header branding: orange hexagon X + italic bold "rush" (white) + "X" (orange)
+  const textSizes = {
+    sm: 'text-base',
+    md: 'text-xl',
+    lg: 'text-2xl',
+    xl: 'text-3xl'
+  };
+
+  return (
+    <div className={`inline-flex items-center gap-2 select-none ${className}`}>
+      <img
+        src="/logo.svg"
+        alt="rushX"
+        className={`object-contain shrink-0 group-hover:scale-105 transition-transform ${iconSizes[size] || iconSizes.md}`}
+      />
+      <span
+        className={`font-black italic tracking-tight leading-none ${textSizes[size] || textSizes.md}`}
+      >
+        <span className="text-white">rush</span>
+        <span className="text-[#FF7A1A]">X</span>
+      </span>
     </div>
   );
 }
-

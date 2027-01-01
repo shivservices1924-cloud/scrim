@@ -8,24 +8,28 @@ export default {
     extend: {
       colors: {
         rush: {
-          dark: '#0b0e14',
-          darker: '#06080c',
-          card: '#121620',
-          cardLight: '#1a202e',
-          cardHover: '#20283a',
-          border: '#1f2738',
-          gold: '#F5C400',
-          goldLight: '#FFD000',
-          goldDark: '#C68A00',
-          goldGlow: 'rgba(245, 196, 0, 0.35)',
-          green: '#10b981',
-          red: '#ef4444',
-          textMuted: '#94a3b8'
+          dark: '#0E1117',
+          darker: '#090C10',
+          card: '#171C26',
+          cardLight: '#1E2533',
+          cardHover: '#242C3C',
+          border: '#2A313E',
+          orange: '#FF7A1A',
+          orangeLight: '#FF923F',
+          orangeDark: '#E0640C',
+          orangeGlow: 'rgba(255, 122, 26, 0.35)',
+          gold: '#FF7A1A',
+          goldLight: '#FF923F',
+          goldDark: '#E0640C',
+          goldGlow: 'rgba(255, 122, 26, 0.35)',
+          green: '#22C55E',
+          red: '#EF4444',
+          textMuted: '#8B949E'
         }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        heading: ['Rajdhani', 'sans-serif']
+        heading: ['Inter', 'Rajdhani', 'system-ui', 'sans-serif']
       }
     },
   },

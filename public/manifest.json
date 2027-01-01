@@ -1,12 +1,24 @@
 {
-  "short_name": "RushX",
-  "name": "RushX - Free Fire Esports Tournaments",
-  "description": "Compete in Free Fire BR & Clash Squad tournaments. Win real cash daily with instant UPI payouts.",
+  "short_name": "rushX",
+  "name": "rushX - Free Fire Esports Tournaments",
+  "description": "Compete in Free Fire BR Solo/Duo & Clash Squad Solo/Duo tournaments. Win real cash daily with instant UPI payouts.",
   "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
     {
       "src": "/logo.svg",
       "type": "image/svg+xml",
-      "sizes": "192x192 512x512",
+      "sizes": "any",
       "purpose": "any"
     },
     {
@@ -17,8 +29,8 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#080d1a",
-  "theme_color": "#080d1a",
+  "background_color": "#0E1117",
+  "theme_color": "#0E1117",
   "display": "standalone",
   "orientation": "portrait"
 }

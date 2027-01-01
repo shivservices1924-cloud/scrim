@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { X, AlertCircle, Shield, CheckCircle, Wallet, ArrowRight } from 'lucide-react';
+import { X, AlertCircle, Wallet } from 'lucide-react';
+import Logo from './Logo';
 
 export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess }) {
   const { user, token, refreshUser, updateUserDirectly } = useAuth();
@@ -11,15 +12,22 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
   const [ffUid, setFfUid] = useState(user?.ffUid || '');
   const [teammateIgn, setTeammateIgn] = useState('');
   const [teammateUid, setTeammateUid] = useState('');
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (user) {
+      setFfIgn((prev) => prev || user.ffIgn || '');
+      setFfUid((prev) => prev || user.ffUid || '');
+    }
+  }, [user]);
 
   if (!isOpen || !tournament) return null;
 
   const totalBalance = user ? (Number(user.depositBalance) || 0) + (Number(user.winBalance) || 0) : 0;
   const entryFee = Number(tournament.entryFee);
   const hasEnoughBalance = totalBalance >= entryFee;
+  const isDuo = (tournament.matchType || '').toUpperCase() === 'DUO';
 
   const handleJoin = async (e) => {
     e.preventDefault();
@@ -33,7 +41,7 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
       return;
     }
 
-    if (tournament.matchType === 'DUO' && (!teammateIgn.trim() || !teammateUid.trim())) {
+    if (isDuo && (!teammateIgn.trim() || !teammateUid.trim())) {
       setError('Please enter your Teammate Free Fire IGN and UID for Duo match.');
       return;
     }
@@ -56,8 +64,8 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
         body: JSON.stringify({
           ffIgn: ffIgn.trim(),
           ffUid: ffUid.trim(),
-          teammateIgn: teammateIgn.trim(),
-          teammateUid: teammateUid.trim()
+          teammateIgn: isDuo ? teammateIgn.trim() : '',
+          teammateUid: isDuo ? teammateUid.trim() : ''
         })
       });
 
@@ -70,7 +78,7 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
         updateUserDirectly(data.user);
       }
       await refreshUser();
-      onJoinedSuccess(data);
+      if (onJoinedSuccess) onJoinedSuccess(data);
       onClose();
     } catch (err) {
       setError(err.message);
@@ -80,123 +88,110 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#121620] border border-[#1f2738] rounded-2xl max-w-sm w-full p-5 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-        {/* Close Button */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+      <div className="bg-[#0E1117] border border-[#2A313E] rounded-2xl max-w-sm w-full p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-4">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-800 transition-colors"
+          className="absolute top-4 right-4 text-[#8B949E] hover:text-white p-1"
+          aria-label="Close"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Header */}
-        <div className="mb-4">
-          <span className="bg-[#F5C400]/20 text-[#F5C400] text-[10px] font-heading font-bold px-2 py-0.5 rounded uppercase border border-[#F5C400]/40">
-            {tournament.gameType} {tournament.matchType} Contest
-          </span>
-          <h2 className="font-heading font-extrabold text-white text-lg mt-1 leading-snug">
-            {tournament.title}
+        <Logo variant="full" size="sm" />
+
+        <div>
+          <h2 className="font-black text-white text-xl leading-tight">
+            Register {isDuo ? 'Duo' : 'Solo'} Slot
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">Match ID: {tournament.matchId}</p>
+          <p className="text-xs text-[#8B949E] mt-0.5">
+            {tournament.title} · {tournament.matchId}
+          </p>
         </div>
 
-        {/* Fee & Wallet Summary */}
-        <div className="bg-[#0b0e14] p-3 rounded-xl border border-[#1f2738] mb-4 flex items-center justify-between">
-          <div>
-            <span className="text-[11px] text-slate-400">Entry Fee:</span>
-            <p className="font-heading font-extrabold text-[#F5C400] text-lg">₹{entryFee}</p>
+        {/* Fee & Balance pills */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <span className="text-xs text-[#8B949E]">Entry</span>
+            <span className="font-extrabold text-sm text-[#FF7A1A]">₹{entryFee}</span>
           </div>
-          <div className="text-right">
-            <span className="text-[11px] text-slate-400">Your Wallet Balance:</span>
-            <div className="flex items-center gap-1 justify-end">
-              <Wallet className="w-3.5 h-3.5 text-[#F5C400]" />
-              <p
-                className={`font-heading font-extrabold text-base ${
-                  hasEnoughBalance ? 'text-emerald-400' : 'text-red-400'
-                }`}
-              >
-                ₹{totalBalance}
-              </p>
-            </div>
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <span className="text-xs text-[#8B949E] flex items-center gap-1">
+              <Wallet className="w-3.5 h-3.5" /> Wallet
+            </span>
+            <span className={`font-extrabold text-sm ${hasEnoughBalance ? 'text-emerald-400' : 'text-red-400'}`}>
+              ₹{totalBalance}
+            </span>
           </div>
         </div>
 
         {error && (
-          <div className="bg-red-950/50 border border-red-500/50 rounded-xl p-3 mb-4 flex items-start gap-2 text-xs text-red-200">
+          <div className="bg-red-950/60 border border-red-500/50 rounded-xl p-3 flex items-start gap-2 text-xs text-red-200">
             <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {!user ? (
-          <div className="text-center py-4 space-y-3">
-            <p className="text-sm text-slate-300">You must be logged in to join tournaments.</p>
+          <div className="space-y-3 pt-1">
+            <p className="text-xs text-[#8B949E]">You must be logged in to book a slot.</p>
             <button
               onClick={() => navigate('/login')}
-              className="w-full py-2.5 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-black text-sm"
+              className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-sm"
             >
-              Log In to Continue
+              Log in to continue
             </button>
           </div>
         ) : !hasEnoughBalance ? (
-          <div className="space-y-3 py-2">
-            <div className="bg-amber-950/40 border border-amber-500/30 p-3 rounded-xl text-xs text-amber-200">
-              Low Balance! You need ₹{entryFee - totalBalance} more to join this match.
-              <br />
-              <span className="font-bold text-[#F5C400]">Minimum deposit is ₹50.</span>
+          <div className="space-y-3 pt-1">
+            <div className="bg-[#171C26] border border-[#FF7A1A]/50 p-3 rounded-xl text-xs text-slate-200">
+              Need <b className="text-[#FF7A1A]">₹{entryFee - totalBalance}</b> more to join this match. Minimum deposit is ₹50.
             </div>
             <button
               onClick={() => {
                 onClose();
-                navigate('/wallet/deposit');
+                navigate('/deposit');
               }}
-              className="w-full py-2.5 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#F5C400]/20"
+              className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-sm"
             >
-              Add Money to Wallet (Min ₹50)
-              <ArrowRight className="w-4 h-4 text-black" />
+              Deposit cash
             </button>
           </div>
         ) : (
           <form onSubmit={handleJoin} className="space-y-3">
-            {/* Player In-Game Details */}
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Your Free Fire Name (IGN) <span className="text-[#F5C400]">*</span>
+                Player 1 in-game name
               </label>
               <input
                 type="text"
                 required
                 value={ffIgn}
                 onChange={(e) => setFfIgn(e.target.value)}
-                placeholder="Exact In-Game Name (e.g. God_Devil)"
-                className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600"
+                placeholder="Your Free Fire IGN"
+                className="w-full bg-[#171C26] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
               />
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Your Free Fire Player UID <span className="text-[#F5C400]">*</span>
+                Player 1 game UID
               </label>
               <input
                 type="text"
                 required
                 value={ffUid}
                 onChange={(e) => setFfUid(e.target.value)}
-                placeholder="e.g. 35444498"
-                className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600"
+                placeholder="UID"
+                className="w-full bg-[#171C26] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3.5 py-2.5 text-sm text-white font-mono placeholder:text-[#6E7681] focus:outline-none"
               />
             </div>
 
-            {/* If DUO match, require Teammate info */}
-            {tournament.matchType === 'DUO' && (
-              <div className="pt-2 border-t border-[#1f2738] space-y-3">
-                <span className="text-xs font-bold text-[#F5C400] uppercase tracking-wide">
-                  Teammate (Player 2) Details:
-                </span>
+            {isDuo && (
+              <>
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Teammate FF Name (IGN) <span className="text-[#F5C400]">*</span>
+                    Player 2 in-game name
                   </label>
                   <input
                     type="text"
@@ -204,12 +199,12 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
                     value={teammateIgn}
                     onChange={(e) => setTeammateIgn(e.target.value)}
                     placeholder="Teammate IGN"
-                    className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#171C26] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Teammate FF Player UID <span className="text-[#F5C400]">*</span>
+                    Player 2 game UID
                   </label>
                   <input
                     type="text"
@@ -217,22 +212,18 @@ export default function JoinModal({ tournament, isOpen, onClose, onJoinedSuccess
                     value={teammateUid}
                     onChange={(e) => setTeammateUid(e.target.value)}
                     placeholder="Teammate UID"
-                    className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600"
+                    className="w-full bg-[#171C26] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3.5 py-2.5 text-sm text-white font-mono placeholder:text-[#6E7681] focus:outline-none"
                   />
                 </div>
-              </div>
+              </>
             )}
-
-            <div className="bg-[#0b0e14] border border-[#1f2738] rounded-xl p-2.5 text-[11px] text-slate-300">
-              ⚡ ₹{entryFee} will be deducted from your wallet balance. Room ID & Password will be available on this page 10 minutes before match time.
-            </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-base tracking-wider shadow-lg shadow-[#F5C400]/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 mt-1 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-sm active:scale-[0.99] transition-all"
             >
-              {loading ? 'Processing Join...' : `Confirm & Pay ₹${entryFee}`}
+              {loading ? 'Confirming slot...' : `Confirm slot · ₹${entryFee}`}
             </button>
           </form>
         )}

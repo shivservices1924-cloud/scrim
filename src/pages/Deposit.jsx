@@ -108,7 +108,7 @@ export default function Deposit() {
   };
 
   return (
-    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0b0e14] text-white">
+    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0E1117] text-white">
       <SEO
         title="Add Money / Deposit • RushX Esports"
         description="Add money to your RushX wallet using PhonePe, Google Pay, or Paytm UPI."
@@ -116,12 +116,12 @@ export default function Deposit() {
       />
 
       {/* Top Header */}
-      <div className="sticky top-0 z-40 bg-[#0b0e14]/95 backdrop-blur-md border-b border-[#1f2738] px-4 py-3 flex items-center justify-between shadow-md">
+      <div className="sticky top-0 z-40 bg-[#0E1117]/95 backdrop-blur-md border-b border-[#2A313E] px-4 py-3 flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/wallet')}
             aria-label="Back to Wallet"
-            className="w-9 h-9 rounded-full bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] flex items-center justify-center text-[#F5C400] transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -132,7 +132,7 @@ export default function Deposit() {
 
         <button
           onClick={() => navigate('/deposit-history')}
-          className="text-xs font-heading font-black text-[#F5C400] bg-[#121620] hover:bg-[#1a202e] border border-[#F5C400]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
+          className="text-xs font-heading font-black text-[#FF7A1A] bg-[#171C26] hover:bg-[#1a202e] border border-[#FF7A1A]/40 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5"
         >
           <History className="w-3.5 h-3.5" />
           <span>History</span>
@@ -141,7 +141,7 @@ export default function Deposit() {
 
       <div className="p-4 space-y-4">
         {/* Deposit Policy Banner */}
-        <div className="bg-[#121620] border border-[#F5C400]/30 rounded-2xl p-3.5 flex items-center justify-between shadow-lg">
+        <div className="bg-[#171C26] border border-[#FF7A1A]/30 rounded-2xl p-3.5 flex items-center justify-between shadow-lg">
           <div>
             <span className="text-[10px] text-slate-400 font-mono font-bold uppercase tracking-wider">
               Deposit Range
@@ -156,14 +156,14 @@ export default function Deposit() {
         </div>
 
         {/* Payment QR Code Container */}
-        <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 text-center space-y-3 shadow-xl">
-          <div className="flex items-center justify-center gap-2 text-[#F5C400] font-heading font-black text-xs uppercase tracking-wider">
-            <Smartphone className="w-4 h-4 text-[#F5C400]" />
+        <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 text-center space-y-3 shadow-xl">
+          <div className="flex items-center justify-center gap-2 text-[#FF7A1A] font-heading font-black text-xs uppercase tracking-wider">
+            <Smartphone className="w-4 h-4 text-[#FF7A1A]" />
             <span>Step 1: Scan QR & Pay via UPI</span>
           </div>
 
           {/* Official Payment QR Code */}
-          <div className="max-w-[240px] mx-auto rounded-2xl overflow-hidden border-2 border-[#F5C400]/40 shadow-2xl bg-black p-2">
+          <div className="max-w-[240px] mx-auto rounded-2xl overflow-hidden border-2 border-[#FF7A1A]/40 shadow-2xl bg-black p-2">
             <img
               src="/phonepe-qr.jpg"
               alt="PhonePe Payment QR"
@@ -185,16 +185,16 @@ export default function Deposit() {
           </div>
 
           {/* UPI ID Bar */}
-          <div className="bg-[#0b0e14] border border-[#1f2738] rounded-xl p-2.5 flex items-center justify-between">
+          <div className="bg-[#0E1117] border border-[#2A313E] rounded-xl p-2.5 flex items-center justify-between">
             <div className="text-left overflow-hidden">
               <span className="text-[10px] text-slate-400 uppercase font-mono font-bold">Official UPI ID:</span>
-              <p className="font-mono font-bold text-[#F5C400] text-xs sm:text-sm truncate">
+              <p className="font-mono font-bold text-[#FF7A1A] text-xs sm:text-sm truncate">
                 {settings.upiId || 'rushx.esports@upi'}
               </p>
             </div>
             <button
               onClick={copyUpi}
-              className="flex items-center gap-1 text-xs bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black px-3 py-1.5 rounded-lg transition-transform active:scale-95 shrink-0 shadow"
+              className="flex items-center gap-1 text-xs bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black px-3 py-1.5 rounded-lg transition-transform active:scale-95 shrink-0 shadow"
             >
               {copiedUpi ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
@@ -218,7 +218,7 @@ export default function Deposit() {
         )}
 
         {/* Deposit Verification Form */}
-        <form onSubmit={handleSubmit} className="bg-[#121620] border border-[#1f2738] rounded-2xl p-4 space-y-4 shadow-xl">
+        <form onSubmit={handleSubmit} className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-4 space-y-4 shadow-xl">
           <h3 className="font-heading font-black text-sm text-white uppercase tracking-wider">
             Step 2: Enter Payment Details
           </h3>
@@ -236,8 +236,8 @@ export default function Deposit() {
                   onClick={() => setAmount(amt)}
                   className={`py-1.5 rounded-xl text-xs font-heading font-black border transition-all ${
                     amount === amt
-                      ? 'bg-[#F5C400] border-[#F5C400] text-black shadow-md'
-                      : 'bg-[#0b0e14] border-[#1f2738] text-slate-300 hover:border-[#F5C400]/60'
+                      ? 'bg-[#FF7A1A] border-[#FF7A1A] text-black shadow-md'
+                      : 'bg-[#0E1117] border-[#2A313E] text-slate-300 hover:border-[#FF7A1A]/60'
                   }`}
                 >
                   ₹{amt}
@@ -251,7 +251,7 @@ export default function Deposit() {
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none font-mono"
+              className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-sm text-white focus:outline-none font-mono"
               placeholder="Enter amount (50 - 500)"
             />
           </div>
@@ -267,7 +267,7 @@ export default function Deposit() {
               value={utrNumber}
               onChange={(e) => setUtrNumber(e.target.value)}
               placeholder="e.g. 431092881923"
-              className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-[#F5C400] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600 font-mono"
+              className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-3 py-2 text-sm text-white focus:outline-none placeholder:text-slate-600 font-mono"
             />
             <p className="text-[10px] text-slate-500 mt-1">
               Check PhonePe / GPay payment screen for the 12-digit UTR number.
@@ -283,14 +283,14 @@ export default function Deposit() {
               type="file"
               accept="image/*"
               onChange={(e) => setScreenshot(e.target.files[0] || null)}
-              className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#1a202e] file:text-[#F5C400] hover:file:bg-[#222a3d] cursor-pointer"
+              className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#1a202e] file:text-[#FF7A1A] hover:file:bg-[#222a3d] cursor-pointer"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-sm uppercase tracking-wider shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? 'Submitting...' : 'Submit Deposit for Verification'}
           </button>

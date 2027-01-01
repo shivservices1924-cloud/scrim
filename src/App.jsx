@@ -21,6 +21,7 @@ import MyMatches from './pages/MyMatches';
 import Profile from './pages/Profile';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
 import ContactUs from './pages/ContactUs';
 import RulesNotice from './pages/RulesNotice';
 import Download from './pages/Download';
@@ -44,9 +45,9 @@ function UserProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0b0e14] flex flex-col items-center justify-center text-amber-400">
-        <div className="w-12 h-12 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mb-3 shadow-lg shadow-amber-400/20"></div>
-        <p className="text-xs font-bold tracking-widest uppercase text-slate-300">Loading RushX Esports...</p>
+      <div className="min-h-screen bg-[#0E1117] flex flex-col items-center justify-center text-[#FF7A1A]">
+        <img src="/logo.svg" alt="rushX" className="w-12 h-12 mb-3 animate-pulse" />
+        <p className="text-xs font-bold tracking-widest uppercase text-[#8B949E]">Loading rushX...</p>
       </div>
     );
   }
@@ -62,7 +63,10 @@ export default function App() {
   const location = useLocation();
   const { user } = useAuth();
   const isAdminRoute = location.pathname.startsWith('/control-room-777');
-  const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
+  const isAuthRoute =
+    location.pathname === '/login' ||
+    location.pathname === '/register' ||
+    location.pathname === '/forgot-password';
   const isProfilePage = location.pathname === '/profile';
   const isDetailPage = location.pathname.startsWith('/contest/') || (location.pathname.startsWith('/tournaments/') && location.pathname !== '/tournaments');
   const isSubWalletPage = location.pathname.startsWith('/wallet/') ||
@@ -74,7 +78,7 @@ export default function App() {
 
   return (
     <VersionGate>
-      <div className="min-h-screen bg-[#0b0e14] flex flex-col justify-start text-white selection:bg-amber-400 selection:text-black">
+      <div className="min-h-screen bg-[#0E1117] flex flex-col justify-start text-white selection:bg-[#FF7A1A] selection:text-[#0E1117]">
         {/* PWA Add to Home Screen Banner */}
         {!isAdminRoute && <InstallAppBanner />}
 
@@ -106,6 +110,7 @@ export default function App() {
             {/* Public Authentication Routes */}
             <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
             <Route path="/register" element={user ? <Navigate to="/" replace /> : <Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
             
             {/* Public Info & Download Pages */}
             <Route path="/contact" element={<ContactUs />} />

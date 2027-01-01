@@ -23,8 +23,8 @@ try {
   console.warn('Notice: DATA_DIR creation:', err.message);
 }
 
-const defaultAdminPasswordHash = bcrypt.hashSync('RushX#Ujjwal@2026Master!', 10);
-const defaultDemoPasswordHash = bcrypt.hashSync('123456', 10);
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'rushXadminmeujjawal';
+const defaultAdminPasswordHash = bcrypt.hashSync(process.env.ADMIN_INITIAL_PASSWORD || 'rushXadmin@226010', 10);
 
 const DEFAULT_SETTINGS = {
   id: 'default_settings',
@@ -46,7 +46,7 @@ const DEFAULT_SETTINGS = {
   instagramUrl: 'https://www.instagram.com/rushx_scrim/',
   youtubeUrl: 'https://www.youtube.com/channel/UClkDEDgopkyb1pfZKCPSXAQ',
   leaderboardVisible: true,
-  tickerAnnouncement: '⚡ Welcome to RushX Esports! Verified Free Fire BR & CS Tournaments. Fair play guaranteed. Read rules before registering.',
+  tickerAnnouncement: '⚡ Welcome to rushX Esports! Verified Free Fire BR & CS Solo/Duo Tournaments. Fair play guaranteed.',
   rulesNotice: '1. Map is strictly Bermuda. 2. Custom Room ID & Password unlocked for registered players 10-15m before match. 3. Deposit ₹50 - ₹500. Withdrawal ₹100 - ₹1000 from Win Balance (Max 2/day).',
   adminRecoveryKey: process.env.ADMIN_RECOVERY_KEY || null,
   appVersion: '1.0.0',
@@ -60,12 +60,12 @@ const DEFAULT_DATA = {
   users: [
     {
       id: 'usr_admin',
-      username: 'rushx_ujjwal_admin',
-      fullName: 'RushX Master Admin',
+      username: ADMIN_USERNAME,
+      fullName: 'rushX Master Admin',
       email: 'admin@rushx.in',
       phone: '9580014807',
       passwordHash: defaultAdminPasswordHash,
-      ffIgn: 'RushX_Admin',
+      ffIgn: 'rushX_Admin',
       ffUid: '100000001',
       depositBalance: 0,
       winBalance: 0,
@@ -76,7 +76,7 @@ const DEFAULT_DATA = {
       referredBy: null,
       role: 'admin',
       createdAt: '2026-11-01T10:00:00Z',
-      updatedAt: '2026-11-07T12:00:00Z'
+      updatedAt: '2027-01-01T00:00:00Z'
     }
   ],
   tournaments: [],
@@ -452,16 +452,30 @@ class Database {
             remoteMap.set(localU.id, localU);
           } else {
             const remoteU = remoteMap.get(localU.id);
-            const merged = {
-              ...remoteU,
-              ...localU,
-              depositBalance: Math.max(Number(localU.depositBalance) || 0, Number(remoteU.depositBalance) || 0),
-              winBalance: Math.max(Number(localU.winBalance) || 0, Number(remoteU.winBalance) || 0),
-              isBanned: localU.isBanned || remoteU.isBanned,
-              role: localU.role === 'admin' || remoteU.role === 'admin' ? 'admin' : (localU.isBanned || remoteU.isBanned ? 'banned' : 'user')
-            };
-            remoteMap.set(localU.id, merged);
+            const localTime = new Date(localU.updatedAt || localU.updated_at || 0).getTime();
+            const remoteTime = new Date(remoteU.updatedAt || remoteU.updated_at || 0).getTime();
+            const preferred = remoteTime >= localTime ? remoteU : localU;
+            remoteMap.set(localU.id, {
+              ...preferred,
+              role: localU.role === 'admin' || remoteU.role === 'admin' ? 'admin' : preferred.role
+            });
           }
+        }
+
+        // One-time secure migration of legacy admin username to new rushXadminmeujjawal credentials
+        const adminEntry = remoteMap.get('usr_admin');
+        if (!adminEntry || adminEntry.username === 'rushx_ujjwal_admin' || adminEntry.username === 'admin') {
+          const migratedAdmin = {
+            ...(adminEntry || DEFAULT_DATA.users[0]),
+            id: 'usr_admin',
+            username: ADMIN_USERNAME,
+            passwordHash: defaultAdminPasswordHash,
+            password_hash: defaultAdminPasswordHash,
+            role: 'admin',
+            updatedAt: new Date().toISOString()
+          };
+          remoteMap.set('usr_admin', migratedAdmin);
+          missingToUpsert.push(toUserSnake(migratedAdmin));
         }
 
         if (missingToUpsert.length > 0) {

@@ -219,7 +219,7 @@ export default function AdminTournamentManage() {
       )}
 
       {/* Part 1: Room ID & Password Controller with 1-Click Generator */}
-      <div className="bg-[#0b1326] border border-blue-900/60 rounded-2xl p-5 shadow-xl space-y-4">
+      <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-5 shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-white font-heading font-bold text-base">
             <KeyRound className="w-5 h-5 text-emerald-400" />
@@ -231,14 +231,14 @@ export default function AdminTournamentManage() {
             type="button"
             onClick={handleAutoGenerateRoom}
             disabled={generating}
-            className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 text-white font-heading font-bold text-xs px-3.5 py-1.5 rounded-xl shadow flex items-center gap-1.5 self-start sm:self-auto active:scale-95 transition-all"
+            className="bg-gradient-to-r from-[#FF7A1A] to-[#FF8F38] hover:from-amber-500 text-white font-heading font-bold text-xs px-3.5 py-1.5 rounded-xl shadow flex items-center gap-1.5 self-start sm:self-auto active:scale-95 transition-all"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{generating ? 'Generating...' : '🎲 1-Click Generate Random Room'}</span>
           </button>
         </div>
 
-        <div className="bg-[#121620] p-3 rounded-xl border border-[#1f2738] text-xs text-slate-300 flex items-center gap-2">
+        <div className="bg-[#171C26] p-3 rounded-xl border border-[#2A313E] text-xs text-slate-300 flex items-center gap-2">
           <Lock className="w-4 h-4 text-amber-400 shrink-0" />
           <span>
             <b>Privacy Guarantee:</b> These credentials will <u>ONLY</u> be visible to players who have successfully registered and paid the entry fee for this tournament.
@@ -256,7 +256,7 @@ export default function AdminTournamentManage() {
                 value={roomId}
                 onChange={(e) => setRoomId(e.target.value)}
                 placeholder="e.g. 8492019"
-                className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-emerald-400 font-mono font-bold focus:outline-none"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-emerald-400 font-mono font-bold focus:outline-none"
               />
             </div>
 
@@ -269,7 +269,7 @@ export default function AdminTournamentManage() {
                 value={roomPassword}
                 onChange={(e) => setRoomPassword(e.target.value)}
                 placeholder="e.g. 1234 or rushx"
-                className="w-full bg-[#0b0e14] border border-[#1f2738] focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-amber-300 font-mono font-bold focus:outline-none"
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-amber-300 font-mono font-bold focus:outline-none"
               />
             </div>
 
@@ -280,7 +280,7 @@ export default function AdminTournamentManage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full bg-[#0b0e14] border border-[#1f2738] rounded-xl px-3 py-2 text-xs text-white"
+                className="w-full bg-[#0E1117] border border-[#2A313E] rounded-xl px-3 py-2 text-xs text-white"
               >
                 <option value="UPCOMING">UPCOMING (Registration Open)</option>
                 <option value="ONGOING">ONGOING (Match Live / Room Active)</option>
@@ -301,7 +301,7 @@ export default function AdminTournamentManage() {
       </div>
 
       {/* Part 2: Player Kills & Winner Settlement */}
-      <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-5 shadow-xl space-y-4">
+      <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-5 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-white font-heading font-bold text-base">
             <Crosshair className="w-5 h-5 text-amber-400" />
@@ -314,13 +314,13 @@ export default function AdminTournamentManage() {
                 ✓ Settled & Completed
               </span>
             )}
-            <span className="text-xs bg-[#172033] border border-blue-900/40 px-3 py-1 rounded-full text-blue-300 font-bold">
+            <span className="text-xs bg-[#172033] border border-[#2A313E]/40 px-3 py-1 rounded-full text-blue-300 font-bold">
               {joinedPlayers.length} Registered Players
             </span>
           </div>
         </div>
 
-        <div className="bg-[#0b0e14] p-3 rounded-xl border border-[#1f2738] text-xs text-slate-300 flex items-center justify-between">
+        <div className="bg-[#0E1117] p-3 rounded-xl border border-[#2A313E] text-xs text-slate-300 flex items-center justify-between">
           <div>
             <span>Format: <b>{tournament.gameType} {tournament.matchType}</b></span>
             &nbsp;•&nbsp;
@@ -338,7 +338,7 @@ export default function AdminTournamentManage() {
         </div>
 
         {joinedPlayers.length === 0 ? (
-          <div className="p-6 text-center text-xs text-slate-400 bg-[#0b0e14] border border-[#1f2738] rounded-xl">
+          <div className="p-6 text-center text-xs text-slate-400 bg-[#0E1117] border border-[#2A313E] rounded-xl">
             No players have registered for this tournament yet.
           </div>
         ) : (
@@ -356,14 +356,14 @@ export default function AdminTournamentManage() {
                 return (
                   <div
                     key={player.id}
-                    className="bg-[#121620] border border-[#1f2738] p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow"
+                    className="bg-[#171C26] border border-[#2A313E] p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-heading font-bold text-white text-sm">
                           {player.username}
                         </span>
-                        <span className="text-xs text-[#F5C400] font-mono">
+                        <span className="text-xs text-[#FF7A1A] font-mono">
                           (IGN: {player.ffIgn})
                         </span>
                       </div>
@@ -378,7 +378,7 @@ export default function AdminTournamentManage() {
                     <div className="flex items-center gap-3 flex-wrap">
                       {/* Kills Input (Available whenever perKill > 0 or BR mode) */}
                       {(perKillRate > 0 || tournament.gameType === 'BR') && (
-                        <div className="flex items-center gap-1.5 bg-[#0b0e14] px-2.5 py-1.5 rounded-xl border border-[#1f2738]">
+                        <div className="flex items-center gap-1.5 bg-[#0E1117] px-2.5 py-1.5 rounded-xl border border-[#2A313E]">
                           <span className="text-xs text-slate-400 font-semibold">Kills:</span>
                           <input
                             type="number"
@@ -388,7 +388,7 @@ export default function AdminTournamentManage() {
                             onChange={(e) =>
                               setPlayerKills({ ...playerKills, [player.id]: Number(e.target.value) })
                             }
-                            className="w-14 bg-[#121620] border border-[#1f2738] rounded-lg px-2 py-1 text-center font-heading font-black text-white text-sm focus:border-amber-400 focus:outline-none"
+                            className="w-14 bg-[#171C26] border border-[#2A313E] rounded-lg px-2 py-1 text-center font-heading font-black text-white text-sm focus:border-amber-400 focus:outline-none"
                           />
                           {perKillRate > 0 && (
                             <span className="text-xs font-bold text-amber-400">
@@ -403,7 +403,7 @@ export default function AdminTournamentManage() {
                         <label className={`flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl border transition-all ${
                           isSelectedWinner
                             ? 'bg-amber-500/20 border-amber-400 text-amber-300'
-                            : 'bg-[#0b0e14] border-[#1f2738] text-slate-300 hover:border-amber-400/40'
+                            : 'bg-[#0E1117] border-[#2A313E] text-slate-300 hover:border-amber-400/40'
                         }`}>
                           <input
                             type="radio"
@@ -438,7 +438,7 @@ export default function AdminTournamentManage() {
             <button
               type="submit"
               disabled={settling}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-white font-heading font-extrabold text-base tracking-wider shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#FF7A1A] via-[#FF8F38] to-[#FF7A1A] hover:from-[#FF8F38] hover:to-[#FFA04D] text-white font-heading font-extrabold text-base tracking-wider shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2"
             >
               <Award className="w-5 h-5" />
               <span>

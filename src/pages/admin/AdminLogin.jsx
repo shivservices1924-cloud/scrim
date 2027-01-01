@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Shield, Lock, User, ArrowRight, AlertCircle, Key, CheckCircle, X } from 'lucide-react';
+import { AlertCircle, CheckCircle, X } from 'lucide-react';
+import Logo from '../../components/Logo';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
-  const location = useLocation();
   const basePath = '/control-room-777';
   const { adminLogin } = useAuth();
 
@@ -14,7 +14,7 @@ export default function AdminLogin() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Password Reset Modal State
+  // Password Reset Modal State (Zero key hints or leaks!)
   const [showResetModal, setShowResetModal] = useState(false);
   const [recoveryKey, setRecoveryKey] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -42,8 +42,12 @@ export default function AdminLogin() {
     setResetError('');
     setResetSuccess('');
 
-    if (newPassword.length < 6) {
-      setResetError('New password must be at least 6 characters long.');
+    if (!recoveryKey.trim()) {
+      setResetError('Please enter your private server recovery key.');
+      return;
+    }
+    if (newPassword.length < 8) {
+      setResetError('New password must be at least 8 characters long.');
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -58,7 +62,7 @@ export default function AdminLogin() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           masterRecoveryKey: recoveryKey.trim(),
-          newPassword: newPassword
+          newPassword
         })
       });
 
@@ -67,8 +71,8 @@ export default function AdminLogin() {
         throw new Error(data.error || 'Password reset failed.');
       }
 
-      setResetSuccess(data.message || 'Password successfully reset!');
-      setPassword(newPassword);
+      setResetSuccess(data.message || 'Admin password reset successfully.');
+      setPassword('');
       setTimeout(() => {
         setShowResetModal(false);
         setResetSuccess('');
@@ -83,24 +87,21 @@ export default function AdminLogin() {
     }
   };
 
+  // Exact PDF-inspired dark obsidian + orange admin login (Zero secret leaks)
   return (
-    <div className="min-h-screen bg-[#030610] text-white flex flex-col justify-center items-center p-6">
-      <div className="max-w-md w-full">
-        {/* Isolated Branding Header */}
-        <div className="text-center mb-8">
-          <div className="w-20 h-20 rounded-full bg-white border-2 border-amber-400 p-1 mx-auto mb-3 shadow-xl shadow-amber-500/25 flex items-center justify-center overflow-hidden">
-            <img src="/logo.svg" alt="RushX Admin Logo" className="w-full h-full object-cover rounded-full" />
-          </div>
-          <h1 className="font-heading font-black text-2xl tracking-wider text-white">
-            RUSHX ADMIN CONSOLE
+    <div className="min-h-screen bg-[#0E1117] text-white flex flex-col justify-center items-center p-5">
+      <div className="max-w-md w-full space-y-6">
+        <div className="space-y-2">
+          <Logo variant="full" size="lg" />
+          <h1 className="font-black text-3xl text-white tracking-tight pt-2">
+            Admin control panel
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Restricted Management Portal • Authorized Personnel Only
+          <p className="text-sm text-[#8B949E]">
+            Authorized personnel only · Secure session
           </p>
         </div>
 
-        {/* Login Box */}
-        <div className="bg-[#0b1326] border border-blue-900/60 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+        <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-6 space-y-4">
           {error && (
             <div className="bg-red-950/60 border border-red-500/50 rounded-xl p-3 flex items-start gap-2 text-xs text-red-200">
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
@@ -118,97 +119,77 @@ export default function AdminLogin() {
           <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                Admin Username
+                Admin username
               </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <User className="w-4 h-4" />
-                </div>
-                <input
-                  type="text"
-                  required
-                  autoComplete="off"
-                  placeholder="Enter admin username (e.g. admin or rushx_ujjwal_admin)"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-[#070c18] border border-blue-900 focus:border-amber-500 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none placeholder:text-slate-600"
-                />
-              </div>
+              <input
+                type="text"
+                required
+                autoComplete="off"
+                placeholder="Enter admin ID"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
+              />
             </div>
 
             <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-xs font-semibold text-slate-300">
-                  Master Password
-                </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResetError('');
-                    setResetSuccess('');
-                    setShowResetModal(true);
-                  }}
-                  className="text-[11px] text-amber-400 hover:text-amber-300 underline font-medium"
-                >
-                  Forgot Password?
-                </button>
-              </div>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <Lock className="w-4 h-4" />
-                </div>
-                <input
-                  type="password"
-                  required
-                  autoComplete="new-password"
-                  placeholder="Enter master password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#070c18] border border-blue-900 focus:border-amber-500 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none placeholder:text-slate-600"
-                />
-              </div>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                autoComplete="new-password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
+              />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-white font-heading font-extrabold text-base tracking-wider shadow-lg shadow-red-600/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3.5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] font-extrabold text-sm transition-all"
             >
-              {loading ? 'Authenticating...' : 'Enter Admin Console'}
-              <ArrowRight className="w-4 h-4" />
+              {loading ? 'Signing in...' : 'Log in'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setResetError('');
+                setResetSuccess('');
+                setRecoveryKey('');
+                setShowResetModal(true);
+              }}
+              className="w-full py-3 rounded-xl bg-transparent border border-[#FF7A1A] hover:bg-[#FF7A1A]/10 text-white font-semibold text-sm transition-all"
+            >
+              Forgot password?
             </button>
           </form>
-
-          <div className="pt-2 text-center">
-            <span className="text-[11px] text-slate-500 flex items-center justify-center gap-1">
-              <Key className="w-3 h-3 text-slate-400" />
-              Secured with End-to-End Encryption & Supabase Auth
-            </span>
-          </div>
         </div>
+
+        <p className="text-center text-[11px] text-[#6E7681]">
+          Protected with bcrypt hashing, rate limiting & strict admin access control.
+        </p>
       </div>
 
-      {/* Master Recovery Key Reset Modal */}
+      {/* Secure Reset Modal (NO key displayed or hinted anywhere!) */}
       {showResetModal && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#0c152a] border border-amber-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-start">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
-                  <Key className="w-5 h-5 text-amber-400" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-white text-base">
-                    Master Password Reset
-                  </h3>
-                  <p className="text-[11px] text-slate-400">
-                    Use your platform Master Security Recovery Key
-                  </p>
-                </div>
+          <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="font-black text-white text-xl">Reset admin password</h3>
+                <p className="text-xs text-[#8B949E] mt-0.5">
+                  Requires your private server recovery key.
+                </p>
               </div>
               <button
                 onClick={() => setShowResetModal(false)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10"
+                className="text-[#8B949E] hover:text-white p-1"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -228,67 +209,66 @@ export default function AdminLogin() {
               </div>
             )}
 
-            <div className="bg-blue-950/40 border border-blue-500/30 rounded-xl p-3 text-[11px] text-blue-200">
-              Enter your Master Security Recovery Key (Default Emergency Key: <span className="font-mono font-bold text-amber-300">RUSHX777MASTER</span>).
-            </div>
-
             <form onSubmit={handleResetPassword} className="space-y-3.5">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Master Security Recovery Key <span className="text-red-400">*</span>
+                  Recovery key
                 </label>
                 <input
-                  type="text"
+                  type="password"
                   required
-                  placeholder="Enter Master Recovery Key (e.g. RUSHX777MASTER)"
+                  autoComplete="off"
+                  placeholder="Enter private recovery key"
                   value={recoveryKey}
                   onChange={(e) => setRecoveryKey(e.target.value)}
-                  className="w-full bg-[#070d1a] border border-blue-900 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none font-mono"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  New Admin Password <span className="text-red-400">*</span>
+                  New password
                 </label>
                 <input
                   type="password"
                   required
-                  placeholder="Min 6 characters"
+                  autoComplete="new-password"
+                  placeholder="8+ characters"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-[#070d1a] border border-blue-900 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Confirm New Password <span className="text-red-400">*</span>
+                  Confirm new password
                 </label>
                 <input
                   type="password"
                   required
+                  autoComplete="new-password"
                   placeholder="Confirm new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-[#070d1a] border border-blue-900 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"
+                  className="w-full bg-[#0E1117] border border-[#2A313E] focus:border-[#FF7A1A] rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#6E7681] focus:outline-none"
                 />
               </div>
 
-              <div className="flex gap-2.5 pt-2">
+              <div className="flex gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => setShowResetModal(false)}
-                  className="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold"
+                  className="flex-1 py-3 rounded-xl bg-transparent border border-[#2A313E] text-[#8B949E] hover:text-white text-xs font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={resetLoading}
-                  className="flex-1 py-2.5 bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-white rounded-xl text-xs font-heading font-bold shadow-lg shadow-red-600/30 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-[#0E1117] text-xs font-extrabold"
                 >
-                  {resetLoading ? 'Resetting...' : 'Save New Password'}
+                  {resetLoading ? 'Resetting...' : 'Save password'}
                 </button>
               </div>
             </form>

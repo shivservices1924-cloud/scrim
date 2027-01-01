@@ -7,7 +7,7 @@ export default function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#0b0e14] text-white flex flex-col justify-center items-center px-4 py-16 selection:bg-[#F5C400] selection:text-black">
+    <div className="min-h-screen bg-[#0E1117] text-white flex flex-col justify-center items-center px-4 py-16 selection:bg-[#FF7A1A] selection:text-black">
       <SEO
         title="404 Page Not Found • RushX Esports"
         description="The page you requested was not found."
@@ -15,7 +15,7 @@ export default function NotFound() {
       />
       <div className="max-w-md w-full text-center space-y-6">
         {/* Brand Emblem */}
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border-2 border-[#F5C400] p-2 mx-auto shadow-xl shadow-amber-500/20 flex items-center justify-center overflow-hidden">
+        <div className="w-20 h-20 rounded-2xl bg-gradient-to-b from-[#182032] via-[#0d121c] to-[#07090e] border-2 border-[#FF7A1A] p-2 mx-auto shadow-xl shadow-amber-500/20 flex items-center justify-center overflow-hidden">
           <img src="/logo.svg" alt="RushX Esports Logo" className="w-full h-full object-contain" />
         </div>
 
@@ -28,7 +28,7 @@ export default function NotFound() {
         {/* Main Headings */}
         <div className="space-y-2">
           <h1 className="font-heading font-black text-4xl sm:text-5xl text-white tracking-wider">
-            LOST IN <span className="text-[#F5C400]">BERMUDA?</span>
+            LOST IN <span className="text-[#FF7A1A]">BERMUDA?</span>
           </h1>
           <p className="text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
             The page you are looking for doesn't exist, has been removed, or the link is broken.
@@ -39,7 +39,7 @@ export default function NotFound() {
         <div className="space-y-2.5 pt-2">
           <Link
             to="/"
-            className="w-full py-3.5 px-4 rounded-2xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-sm tracking-wider shadow-xl shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 uppercase"
+            className="w-full py-3.5 px-4 rounded-2xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-sm tracking-wider shadow-xl shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 uppercase"
           >
             <Home className="w-4 h-4" />
             <span>Return to Home</span>
@@ -48,15 +48,15 @@ export default function NotFound() {
           <div className="grid grid-cols-2 gap-2.5">
             <Link
               to="/tournaments"
-              className="py-3 px-3 rounded-2xl bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] text-slate-200 font-heading font-bold text-xs tracking-wider flex items-center justify-center gap-1.5 transition-all"
+              className="py-3 px-3 rounded-2xl bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] text-slate-200 font-heading font-bold text-xs tracking-wider flex items-center justify-center gap-1.5 transition-all"
             >
-              <Swords className="w-3.5 h-3.5 text-[#F5C400]" />
+              <Swords className="w-3.5 h-3.5 text-[#FF7A1A]" />
               <span>Tournaments</span>
             </Link>
 
             <Link
               to="/contact"
-              className="py-3 px-3 rounded-2xl bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] text-slate-200 font-heading font-bold text-xs tracking-wider flex items-center justify-center gap-1.5 transition-all"
+              className="py-3 px-3 rounded-2xl bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] text-slate-200 font-heading font-bold text-xs tracking-wider flex items-center justify-center gap-1.5 transition-all"
             >
               <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
               <span>Contact Desk</span>

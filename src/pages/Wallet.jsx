@@ -65,7 +65,7 @@ export default function Wallet() {
   const currentTotal = currentDep + currentWin;
 
   return (
-    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0b0e14] text-white">
+    <div className="pb-24 max-w-md mx-auto w-full min-h-screen bg-[#0E1117] text-white">
       <SEO
         title="Esports Wallet • RushX Esports"
         description="View your balance, instant UPI withdrawals, and transaction history on RushX Esports."
@@ -73,12 +73,12 @@ export default function Wallet() {
       />
 
       {/* Screen 9 Header */}
-      <div className="sticky top-0 z-40 bg-[#0b0e14]/95 backdrop-blur-md border-b border-[#1f2738] px-4 py-3 flex items-center justify-between shadow-md">
+      <div className="sticky top-0 z-40 bg-[#0E1117]/95 backdrop-blur-md border-b border-[#2A313E] px-4 py-3 flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/')}
             aria-label="Go back"
-            className="w-9 h-9 rounded-full bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] flex items-center justify-center text-[#F5C400] transition-colors"
+            className="w-9 h-9 rounded-full bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] flex items-center justify-center text-[#FF7A1A] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -93,13 +93,13 @@ export default function Wallet() {
           className="p-2 text-slate-400 hover:text-white"
           title="Refresh Balance"
         >
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#F5C400]' : ''}`} />
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#FF7A1A]' : ''}`} />
         </button>
       </div>
 
       <div className="p-4 space-y-4">
         {/* Screen 9: Total Balance Card */}
-        <div className="bg-[#121620] border-2 border-[#F5C400]/40 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
+        <div className="bg-[#171C26] border-2 border-[#FF7A1A]/40 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
@@ -112,21 +112,21 @@ export default function Wallet() {
 
             <button
               onClick={() => navigate('/withdraw')}
-              className="bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-xs px-4 py-2 rounded-xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all uppercase tracking-wider cursor-pointer"
+              className="bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-xs px-4 py-2 rounded-xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all uppercase tracking-wider cursor-pointer"
             >
               Withdraw
             </button>
           </div>
 
           {/* Sub-row: Deposit Balance vs Winnings */}
-          <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#1f2738] text-xs">
-            <div className="bg-[#0b0e14] p-2.5 rounded-xl border border-[#1f2738]">
+          <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#2A313E] text-xs">
+            <div className="bg-[#0E1117] p-2.5 rounded-xl border border-[#2A313E]">
               <span className="text-slate-400 block text-[9.5px] uppercase font-mono font-bold">Deposit Balance</span>
               <span className="font-heading font-black text-sm text-white">₹ {currentDep}</span>
             </div>
-            <div className="bg-[#0b0e14] p-2.5 rounded-xl border border-[#1f2738]">
+            <div className="bg-[#0E1117] p-2.5 rounded-xl border border-[#2A313E]">
               <span className="text-slate-400 block text-[9.5px] uppercase font-mono font-bold">Winning Balance</span>
-              <span className="font-heading font-black text-sm text-[#F5C400]">₹ {currentWin}</span>
+              <span className="font-heading font-black text-sm text-[#FF7A1A]">₹ {currentWin}</span>
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function Wallet() {
         {/* Deposit Quick Action */}
         <button
           onClick={() => navigate('/deposit')}
-          className="w-full py-3 rounded-xl bg-[#F5C400] hover:bg-[#FFD000] text-black font-heading font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95"
+          className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF8F38] text-black font-heading font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Add Money / Deposit (Instant UPI)</span>
@@ -144,16 +144,16 @@ export default function Wallet() {
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => navigate('/deposit-history')}
-            className="py-2.5 px-3 rounded-xl bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
+            className="py-2.5 px-3 rounded-xl bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
           >
-            <History className="w-3.5 h-3.5 text-[#F5C400]" />
+            <History className="w-3.5 h-3.5 text-[#FF7A1A]" />
             <span>Deposit History</span>
           </button>
           <button
             onClick={() => navigate('/withdraw-history')}
-            className="py-2.5 px-3 rounded-xl bg-[#121620] hover:bg-[#1a202e] border border-[#1f2738] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
+            className="py-2.5 px-3 rounded-xl bg-[#171C26] hover:bg-[#1a202e] border border-[#2A313E] text-xs font-heading font-black text-white flex items-center justify-center gap-1.5 transition-all"
           >
-            <History className="w-3.5 h-3.5 text-[#F5C400]" />
+            <History className="w-3.5 h-3.5 text-[#FF7A1A]" />
             <span>Withdraw History</span>
           </button>
         </div>
@@ -170,7 +170,7 @@ export default function Wallet() {
           </div>
 
           {(!walletData.transactions || walletData.transactions.length === 0) ? (
-            <div className="bg-[#121620] border border-[#1f2738] rounded-2xl p-8 text-center text-xs text-slate-400">
+            <div className="bg-[#171C26] border border-[#2A313E] rounded-2xl p-8 text-center text-xs text-slate-400">
               No transactions yet. Join tournaments or add money to start competing!
             </div>
           ) : (
@@ -193,7 +193,7 @@ export default function Wallet() {
                 return (
                   <div
                     key={tx.id || idx}
-                    className="bg-[#121620] border border-[#1f2738] hover:border-[#F5C400]/40 rounded-xl p-3 flex items-center justify-between transition-colors shadow"
+                    className="bg-[#171C26] border border-[#2A313E] hover:border-[#FF7A1A]/40 rounded-xl p-3 flex items-center justify-between transition-colors shadow"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
